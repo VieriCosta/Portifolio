@@ -75,7 +75,7 @@ const Hero = () => {
           <div className="flex justify-center gap-6 mt-8 animate-fade-in delay-1200">
             {[
               { icon: Github, href: "https://github.com/VieriCosta/", label: "GitHub" },
-              { icon: Linkedin, href: "https://linkedin.com/in/vieri-costa-de-oliveira/", label: "LinkedIn" },
+              { icon: Linkedin, href: "https://linkedin.com/in/vieri-costa/", label: "LinkedIn" },
               { icon: Mail, href: "viericostayt@gmail.com", label: "Email" }
             ].map(({ icon: Icon, href, label }, index) => (
               <a
