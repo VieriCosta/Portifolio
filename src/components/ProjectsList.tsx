@@ -1,54 +1,105 @@
-
 import React from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
 import { Button } from './ui/button';
 import { ExternalLink, Github } from 'lucide-react';
 
+type Project = {
+  title: string;
+  titlePt: string;
+  description: string;
+  descriptionPt: string;
+  tech: string[];
+  image: string;
+  github: string;
+  demo?: string;
+};
+
 const ProjectsList = () => {
   const { t } = useLanguage();
 
-  const projects = [
+  const projects: Project[] = [
     {
-      title: 'E-commerce Platform',
-      titlePt: 'Plataforma E-commerce',
-      description: 'A complete e-commerce solution with React, Node.js and PostgreSQL',
-      descriptionPt: 'Uma solução completa de e-commerce com React, Node.js e PostgreSQL',
-      tech: ['React', 'Node.js', 'PostgreSQL', 'Tailwind CSS'],
-      image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop',
-      github: 'https://github.com',
-      demo: 'https://demo.com'
+      title: 'Finance Management',
+      titlePt: 'Sistema de Financas',
+      description: 'Application focused on organizing expenses, income and financial routines.',
+      descriptionPt: 'Aplicacao focada em organizar despesas, receitas e rotinas financeiras.',
+      tech: ['Financas', 'Dashboard', 'Gestao', 'Full Stack'],
+      image: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=600&h=400&fit=crop',
+      github: 'https://github.com/VieriCosta/Financas.git',
     },
     {
-      title: 'Task Management App',
-      titlePt: 'App de Gerenciamento de Tarefas',
-      description: 'Modern task management application with real-time collaboration',
-      descriptionPt: 'Aplicativo moderno de gerenciamento de tarefas com colaboração em tempo real',
-      tech: ['React', 'TypeScript', 'Firebase', 'Material-UI'],
-      image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600&h=400&fit=crop',
-      github: 'https://github.com',
-      demo: 'https://demo.com'
+      title: 'Enrollment Backend',
+      titlePt: 'Backend de Matricula',
+      description: 'Backend project for enrollment flows, APIs and academic records.',
+      descriptionPt: 'Projeto backend para fluxos de matricula, APIs e registros academicos.',
+      tech: ['Backend', 'API REST', 'Banco de Dados', 'Autenticacao'],
+      image: 'https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=600&h=400&fit=crop',
+      github: 'https://github.com/VieriCosta/Matricula-Backend.git',
     },
     {
-      title: 'Weather Dashboard',
-      titlePt: 'Dashboard do Clima',
-      description: 'Interactive weather dashboard with charts and forecasts',
-      descriptionPt: 'Dashboard interativo do clima com gráficos e previsões',
-      tech: ['React', 'Chart.js', 'OpenWeather API', 'CSS3'],
-      image: 'https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=600&h=400&fit=crop',
-      github: 'https://github.com',
-      demo: 'https://demo.com'
+      title: 'Payment Approval System',
+      titlePt: 'Sistema de Aprovacao de Pagamentos',
+      description: 'Payment approval workflow with process tracking and validation rules.',
+      descriptionPt: 'Fluxo de aprovacao de pagamentos com acompanhamento e regras de validacao.',
+      tech: ['Pagamentos', 'Workflow', 'API', 'Regras de Negocio'],
+      image: 'https://images.unsplash.com/photo-1563013544-824ae1b704d3?w=600&h=400&fit=crop',
+      github: 'https://github.com/VieriCosta/payment-approval-system.git',
     },
     {
-      title: 'Social Media Analytics',
-      titlePt: 'Analytics de Redes Sociais',
-      description: 'Comprehensive analytics platform for social media metrics',
-      descriptionPt: 'Plataforma abrangente de analytics para métricas de redes sociais',
-      tech: ['Vue.js', 'Python', 'Django', 'D3.js'],
-      image: 'https://images.unsplash.com/photo-1605810230434-7631ac76ec81?w=600&h=400&fit=crop',
-      github: 'https://github.com',
-      demo: 'https://demo.com'
-    }
+      title: 'Stock Control API',
+      titlePt: 'API de Controle de Estoque',
+      description: 'API for product, inventory and stock movement management.',
+      descriptionPt: 'API para gerenciamento de produtos, inventario e movimentacoes de estoque.',
+      tech: ['Backend', 'API REST', 'Estoque', 'Banco de Dados'],
+      image: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=600&h=400&fit=crop',
+      github: 'https://github.com/VieriCosta/stock-control-api.git',
+    },
+    {
+      title: 'Digital Coffee Backend',
+      titlePt: 'Backend Digital Coffee',
+      description: 'Backend service for a digital coffee ordering and management experience.',
+      descriptionPt: 'Servico backend para pedidos e gerenciamento de uma cafeteria digital.',
+      tech: ['Backend', 'Pedidos', 'API', 'Cafeteria'],
+      image: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=600&h=400&fit=crop',
+      github: 'https://github.com/VieriCosta/digitalcoffee-backend.git',
+    },
+    {
+      title: 'Lesson Plan Generator',
+      titlePt: 'Gerador de Planos de Aula',
+      description: 'Tool for generating lesson plans and supporting educational planning.',
+      descriptionPt: 'Ferramenta para gerar planos de aula e apoiar o planejamento educacional.',
+      tech: ['Educacao', 'Produtividade', 'Web App', 'Automacao'],
+      image: 'https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?w=600&h=400&fit=crop',
+      github: 'https://github.com/VieriCosta/gerador-de-planos-de-aula.git',
+    },
+    {
+      title: 'Stock Control Web',
+      titlePt: 'Controle de Estoque Web',
+      description: 'Web interface for controlling inventory, products and operational routines.',
+      descriptionPt: 'Interface web para controlar estoque, produtos e rotinas operacionais.',
+      tech: ['Frontend', 'Dashboard', 'Estoque', 'Web'],
+      image: 'https://images.unsplash.com/photo-1553413077-190dd305871c?w=600&h=400&fit=crop',
+      github: 'https://github.com/VieriCosta/stock-control-web.git',
+    },
+    {
+      title: 'AbraceRN Backend',
+      titlePt: 'AbraceRN Backend',
+      description: 'Backend for the AbraceRN platform, focused on APIs and data management.',
+      descriptionPt: 'Backend da plataforma AbraceRN, focado em APIs e gerenciamento de dados.',
+      tech: ['Backend', 'API REST', 'AbraceRN', 'Banco de Dados'],
+      image: 'https://images.unsplash.com/photo-1573164713988-8665fc963095?w=600&h=400&fit=crop',
+      github: 'https://github.com/VieriCosta/AbraceRn-BackEnd.git',
+    },
+    {
+      title: 'AbraceRN Frontend',
+      titlePt: 'AbraceRN Frontend',
+      description: 'Frontend interface for the AbraceRN platform with user-facing flows.',
+      descriptionPt: 'Interface frontend da plataforma AbraceRN com fluxos voltados ao usuario.',
+      tech: ['Frontend', 'Web', 'UI', 'AbraceRN'],
+      image: 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=600&h=400&fit=crop',
+      github: 'https://github.com/VieriCosta/AbraceRn-FrontEnd.git',
+    },
   ];
 
   return (
@@ -62,15 +113,15 @@ const ProjectsList = () => {
         </p>
       </div>
 
-      <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-8 max-w-6xl mx-auto">
-        {projects.map((project, index) => (
-          <Card 
-            key={index} 
+      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+        {projects.map((project) => (
+          <Card
+            key={project.github}
             className="bg-white/10 backdrop-blur-md border-white/20 text-white hover:bg-white/20 transition-all duration-300 hover:scale-105 overflow-hidden"
           >
             <div className="aspect-video overflow-hidden">
-              <img 
-                src={project.image} 
+              <img
+                src={project.image}
                 alt={project.title}
                 className="w-full h-full object-cover transition-transform duration-300 hover:scale-110"
               />
@@ -85,9 +136,9 @@ const ProjectsList = () => {
             </CardHeader>
             <CardContent>
               <div className="flex flex-wrap gap-2 mb-4">
-                {project.tech.map((tech, techIndex) => (
-                  <span 
-                    key={techIndex}
+                {project.tech.map((tech) => (
+                  <span
+                    key={tech}
                     className="px-2 py-1 bg-white/20 rounded-full text-sm text-white/90"
                   >
                     {tech}
@@ -95,10 +146,10 @@ const ProjectsList = () => {
                 ))}
               </div>
               <div className="flex gap-3">
-                <Button 
-                  variant="outline" 
-                  size="sm" 
-                  className="border-white/30 text-white hover:bg-white/20"
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="border-white/30 text-white hover:bg-white/20 hover:text-white"
                   asChild
                 >
                   <a href={project.github} target="_blank" rel="noopener noreferrer">
@@ -106,16 +157,18 @@ const ProjectsList = () => {
                     {t('viewCode')}
                   </a>
                 </Button>
-                <Button 
-                  size="sm" 
-                  className="bg-white/20 text-white hover:bg-white/30"
-                  asChild
-                >
-                  <a href={project.demo} target="_blank" rel="noopener noreferrer">
-                    <ExternalLink size={16} />
-                    {t('viewDemo')}
-                  </a>
-                </Button>
+                {project.demo && (
+                  <Button
+                    size="sm"
+                    className="bg-white/20 text-white hover:bg-white/30"
+                    asChild
+                  >
+                    <a href={project.demo} target="_blank" rel="noopener noreferrer">
+                      <ExternalLink size={16} />
+                      {t('viewDemo')}
+                    </a>
+                  </Button>
+                )}
               </div>
             </CardContent>
           </Card>

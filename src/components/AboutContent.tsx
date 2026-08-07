@@ -2,15 +2,159 @@
 import React from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
-import { Code, Coffee, Heart, Trophy, Users, Target } from 'lucide-react';
+import { Code, Coffee, Database, Heart, ServerCog, Target, Trophy, Users } from 'lucide-react';
 
 const AboutContent = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+
+  const Highlight = ({ children }: { children: React.ReactNode }) => (
+    <strong className="font-semibold text-blue-100">{children}</strong>
+  );
+
+  const storyContent = {
+    pt: [
+      <>
+        Sou formado em <Highlight>Sistemas de Informação pela Unifacisa</Highlight> e construí
+        minha trajetória profissional unindo desenvolvimento de software, dados e resolução de
+        problemas reais.
+      </>,
+      <>
+        Comecei minha experiência profissional trabalhando com <Highlight>análise de dados no
+        Cartório do Único Ofício de Pocinhos</Highlight>, onde tive contato direto com organização
+        de informações, bancos de dados e melhoria de processos. Paralelamente, passei a atuar como
+        <Highlight> desenvolvedor freelancer</Highlight>, criando aplicações web, APIs e soluções
+        sob medida para diferentes necessidades.
+      </>,
+      <>
+        Atualmente atuo como <Highlight>Desenvolvedor de Sistemas na Bit Soluções, em parceria com
+        o SEBRAE/PB</Highlight>, trabalhando em sistemas corporativos e processos que fazem parte
+        da operação diária da instituição. Minha rotina envolve desenvolvimento e manutenção de
+        workflows, formulários, automações e integrações entre plataformas como <Highlight>TOTVS
+        Fluig, TOTVS RM, Clicksign e APIs REST/SOAP</Highlight>, além da investigação e solução de
+        problemas em ambientes de produção.
+      </>,
+      <>
+        Ao longo dessa jornada, trabalhei com tecnologias como <Highlight>Java, Spring Boot,
+        Node.js, JavaScript, TypeScript, React, React Native, SQL, NoSQL, Docker e Git</Highlight>.
+        Mais do que utilizar tecnologias, meu objetivo é entender o problema por trás de cada
+        demanda e transformar processos complexos em <Highlight>soluções simples, confiáveis e que
+        realmente sejam utilizadas pelas pessoas</Highlight>.
+      </>,
+    ],
+    en: [
+      <>
+        I have a degree in <Highlight>Information Systems from Unifacisa</Highlight> and have built
+        my professional path by combining software development, data and real problem solving.
+      </>,
+      <>
+        I started my professional experience working with <Highlight>data analysis at the Cartório
+        do Único Ofício de Pocinhos</Highlight>, where I worked directly with information
+        organization, databases and process improvement. In parallel, I began working as a
+        <Highlight> freelance developer</Highlight>, creating web applications, APIs and custom
+        solutions for different needs.
+      </>,
+      <>
+        I currently work as a <Highlight>Systems Developer at Bit Soluções, in partnership with
+        SEBRAE/PB</Highlight>, building corporate systems and processes that are part of the
+        institution's daily operation. My routine involves developing and maintaining workflows,
+        forms, automations and integrations between platforms such as <Highlight>TOTVS Fluig, TOTVS
+        RM, Clicksign and REST/SOAP APIs</Highlight>, as well as investigating and solving problems
+        in production environments.
+      </>,
+      <>
+        Throughout this journey, I have worked with technologies such as <Highlight>Java, Spring
+        Boot, Node.js, JavaScript, TypeScript, React, React Native, SQL, NoSQL, Docker and
+        Git</Highlight>. More than using technologies, my goal is to understand the problem behind
+        each demand and turn complex processes into <Highlight>simple, reliable solutions that
+        people actually use</Highlight>.
+      </>,
+    ],
+  };
+
+  const experienceContent = {
+    pt: [
+      <>
+        Minha experiência combina <Highlight>desenvolvimento de software, integração de sistemas,
+        automação de processos e análise de dados</Highlight>, atuando tanto em projetos
+        independentes quanto em ambientes corporativos.
+      </>,
+      <>
+        Tenho experiência no desenvolvimento de <Highlight>sistemas web, APIs REST, interfaces
+        responsivas, dashboards e aplicações completas</Highlight>, trabalhando com tecnologias como
+        <Highlight> Java, Spring Boot, Node.js, JavaScript, TypeScript, React, React Native, SQL,
+        NoSQL e Docker</Highlight>.
+      </>,
+      <>
+        Atualmente, na <Highlight>Bit Soluções em parceria com o SEBRAE/PB</Highlight>, atuo
+        diretamente na evolução e sustentação de sistemas corporativos, trabalhando com
+        <Highlight> TOTVS Fluig, TOTVS RM, workflows, datasets, integrações REST/SOAP, bancos de
+        dados e automações</Highlight>. Parte importante do meu trabalho envolve investigar
+        problemas, entender regras de negócio e implementar soluções em sistemas utilizados
+        diariamente pela organização.
+      </>,
+      <>
+        Também possuo experiência com <Highlight>Git/GitHub, APIs de terceiros, autenticação,
+        segurança de aplicações, ambientes de homologação e produção</Highlight>, além da
+        manutenção e evolução de sistemas já existentes.
+      </>,
+      <>
+        Meu foco é construir soluções <Highlight>bem estruturadas, confiáveis e fáceis de
+        manter</Highlight>, sempre buscando compreender o problema antes de escolher a tecnologia.
+      </>,
+    ],
+    en: [
+      <>
+        My experience combines <Highlight>software development, systems integration, process
+        automation and data analysis</Highlight>, working both on independent projects and in
+        corporate environments.
+      </>,
+      <>
+        I have experience developing <Highlight>web systems, REST APIs, responsive interfaces,
+        dashboards and complete applications</Highlight>, working with technologies such as
+        <Highlight> Java, Spring Boot, Node.js, JavaScript, TypeScript, React, React Native, SQL,
+        NoSQL and Docker</Highlight>.
+      </>,
+      <>
+        Today, at <Highlight>Bit Soluções in partnership with SEBRAE/PB</Highlight>, I work directly
+        on the evolution and maintenance of corporate systems, using <Highlight>TOTVS Fluig, TOTVS
+        RM, workflows, datasets, REST/SOAP integrations, databases and automations</Highlight>. An
+        important part of my work is investigating issues, understanding business rules and
+        implementing solutions in systems used daily by the organization.
+      </>,
+      <>
+        I also have experience with <Highlight>Git/GitHub, third-party APIs, authentication,
+        application security, staging and production environments</Highlight>, as well as maintaining
+        and evolving existing systems.
+      </>,
+      <>
+        My focus is building <Highlight>well-structured, reliable and easy-to-maintain
+        solutions</Highlight>, always seeking to understand the problem before choosing the
+        technology.
+      </>,
+    ],
+  };
 
   const skills = [
-    { icon: Code, name: 'Frontend', items: ['React', 'TypeScript', 'Tailwind CSS', 'Next.js'] },
-    { icon: Coffee, name: 'Backend', items: ['Node.js', 'Python', 'PostgreSQL', 'MongoDB'] },
-    { icon: Target, name: 'Tools', items: ['Git', 'Docker', 'AWS', 'Figma'] }
+    {
+      icon: Code,
+      name: 'Frontend',
+      items: ['React', 'TypeScript', 'JavaScript', 'Tailwind CSS', 'HTML5', 'CSS3', 'React Native'],
+    },
+    {
+      icon: ServerCog,
+      name: 'Backend & APIs',
+      items: ['Java', 'Spring Boot', 'Node.js', 'Express', 'REST API', 'SOAP', 'Prisma'],
+    },
+    {
+      icon: Database,
+      name: 'Dados & Integracoes',
+      items: ['PostgreSQL', 'MySQL', 'MongoDB', 'SQL', 'Supabase', 'TOTVS RM', 'Clicksign'],
+    },
+    {
+      icon: Target,
+      name: 'Ferramentas & DevOps',
+      items: ['Git', 'GitHub', 'Docker', 'AWS', 'Nginx', 'TOTVS Fluig', 'Postman'],
+    }
   ];
 
   const stats = [
@@ -52,7 +196,7 @@ const AboutContent = () => {
         <h2 className="text-3xl font-bold text-white text-center mb-12">
           {t('skillsTitle')}
         </h2>
-        <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+        <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-8 max-w-7xl mx-auto">
           {skills.map((skill, index) => (
             <Card 
               key={index}
@@ -79,21 +223,39 @@ const AboutContent = () => {
         </div>
       </div>
 
-      {/* Personal Story Section */}
-      <Card className="bg-white/10 backdrop-blur-md border-white/20 text-white max-w-4xl mx-auto">
-        <CardHeader>
-          <CardTitle className="text-2xl text-center text-white">
-            {t('myStoryTitle')}
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="p-8">
-          <div className="space-y-6 text-white/90 leading-relaxed">
-            <p>{t('storyParagraph1')}</p>
-            <p>{t('storyParagraph2')}</p>
-            <p>{t('storyParagraph3')}</p>
-          </div>
-        </CardContent>
-      </Card>
+      <div className="space-y-8 max-w-4xl mx-auto">
+        {/* Personal Story Section */}
+        <Card className="bg-white/10 backdrop-blur-md border-white/20 text-white">
+          <CardHeader>
+            <CardTitle className="text-2xl text-center text-white">
+              {t('myStoryTitle')}
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="p-8">
+            <div className="space-y-6 text-white/90 leading-relaxed">
+              {storyContent[language].map((paragraph, index) => (
+                <p key={index}>{paragraph}</p>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Experience Section */}
+        <Card className="bg-white/10 backdrop-blur-md border-white/20 text-white">
+          <CardHeader>
+            <CardTitle className="text-2xl text-center text-white">
+              {t('myExperienceTitle')}
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="p-8">
+            <div className="space-y-6 text-white/90 leading-relaxed">
+              {experienceContent[language].map((paragraph, index) => (
+                <p key={index}>{paragraph}</p>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+      </div>
     </div>
   );
 };

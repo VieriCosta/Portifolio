@@ -1,4 +1,3 @@
-
 import React, { createContext, useContext, useState, ReactNode } from 'react';
 
 type Language = 'pt' | 'en';
@@ -11,158 +10,178 @@ interface Translations {
 }
 
 const translations: Translations = {
+  language: {
+    pt: 'pt',
+    en: 'en',
+  },
   greeting: {
-    pt: "Olá, eu sou",
-    en: "Hello, I'm"
+    pt: 'Ola, eu sou',
+    en: "Hello, I'm",
   },
   role: {
-    pt: "Desenvolvedor Full Stack",
-    en: "Full Stack Developer"
+    pt: 'Desenvolvedor Full Stack',
+    en: 'Full Stack Developer',
   },
   description: {
-    pt: "Transformo ideias em experiências digitais incríveis. Especialista em criar soluções web modernas e eficientes.",
-    en: "I transform ideas into amazing digital experiences. Expert in creating modern and efficient web solutions."
+    pt: 'Transformo ideias em experiencias digitais incriveis. Especialista em criar solucoes web modernas e eficientes.',
+    en: 'I transform ideas into amazing digital experiences. Expert in creating modern and efficient web solutions.',
   },
   contact: {
-    pt: "Entrar em Contato",
-    en: "Get in Touch"
+    pt: 'Entrar em Contato',
+    en: 'Get in Touch',
   },
   projects: {
-    pt: "Ver Projetos",
-    en: "View Projects"
+    pt: 'Ver Projetos',
+    en: 'View Projects',
   },
   home: {
-    pt: "Início",
-    en: "Home"
+    pt: 'Inicio',
+    en: 'Home',
   },
   about: {
-    pt: "Sobre mim",
-    en: "About me"
+    pt: 'Sobre mim',
+    en: 'About me',
   },
   projectsTitle: {
-    pt: "Meus Projetos",
-    en: "My Projects"
+    pt: 'Meus Projetos',
+    en: 'My Projects',
   },
   projectsSubtitle: {
-    pt: "Aqui estão alguns dos projetos que desenvolvi, mostrando minhas habilidades em diferentes tecnologias.",
-    en: "Here are some of the projects I've developed, showcasing my skills in different technologies."
+    pt: 'Aqui estao alguns dos projetos que desenvolvi, mostrando minhas habilidades em diferentes tecnologias.',
+    en: "Here are some of the projects I've developed, showcasing my skills in different technologies.",
   },
   viewCode: {
-    pt: "Ver Código",
-    en: "View Code"
+    pt: 'Ver Codigo',
+    en: 'View Code',
   },
   viewDemo: {
-    pt: "Ver Demo",
-    en: "View Demo"
+    pt: 'Ver Demo',
+    en: 'View Demo',
   },
   contactTitle: {
-    pt: "Entre em Contato",
-    en: "Get in Touch"
+    pt: 'Entre em Contato',
+    en: 'Get in Touch',
   },
   contactSubtitle: {
-    pt: "Vamos conversar sobre seu próximo projeto! Estou sempre aberto a novas oportunidades e colaborações.",
-    en: "Let's talk about your next project! I'm always open to new opportunities and collaborations."
+    pt: 'Vamos conversar sobre seu proximo projeto! Estou sempre aberto a novas oportunidades e colaboracoes.',
+    en: "Let's talk about your next project! I'm always open to new opportunities and collaborations.",
   },
   contactInfo: {
-    pt: "Informações de Contato",
-    en: "Contact Information"
+    pt: 'Informacoes de Contato',
+    en: 'Contact Information',
   },
   availability: {
-    pt: "Disponibilidade",
-    en: "Availability"
+    pt: 'Disponibilidade',
+    en: 'Availability',
   },
   availabilityText: {
-    pt: "Disponível para novos projetos freelance e oportunidades de trabalho remoto.",
-    en: "Available for new freelance projects and remote work opportunities."
+    pt: 'Disponivel para novos projetos freelance e oportunidades de trabalho remoto.',
+    en: 'Available for new freelance projects and remote work opportunities.',
   },
   responseTime: {
-    pt: "Tempo de resposta: 24-48 horas",
-    en: "Response time: 24-48 hours"
+    pt: 'Tempo de resposta: 24-48 horas',
+    en: 'Response time: 24-48 hours',
   },
   sendMessage: {
-    pt: "Enviar Mensagem",
-    en: "Send Message"
+    pt: 'Enviar Mensagem',
+    en: 'Send Message',
   },
   name: {
-    pt: "Nome",
-    en: "Name"
+    pt: 'Nome',
+    en: 'Name',
   },
   namePlaceholder: {
-    pt: "Seu nome completo",
-    en: "Your full name"
+    pt: 'Seu nome completo',
+    en: 'Your full name',
   },
   email: {
-    pt: "E-mail",
-    en: "Email"
+    pt: 'E-mail',
+    en: 'Email',
   },
   emailPlaceholder: {
-    pt: "seu.email@exemplo.com",
-    en: "your.email@example.com"
+    pt: 'seu.email@exemplo.com',
+    en: 'your.email@example.com',
   },
   subject: {
-    pt: "Assunto",
-    en: "Subject"
+    pt: 'Assunto',
+    en: 'Subject',
   },
   subjectPlaceholder: {
-    pt: "Assunto da mensagem",
-    en: "Message subject"
+    pt: 'Assunto da mensagem',
+    en: 'Message subject',
   },
   message: {
-    pt: "Mensagem",
-    en: "Message"
+    pt: 'Mensagem',
+    en: 'Message',
   },
   messagePlaceholder: {
-    pt: "Descreva seu projeto ou dúvida...",
-    en: "Describe your project or question..."
+    pt: 'Descreva seu projeto ou duvida...',
+    en: 'Describe your project or question...',
   },
   sendButton: {
-    pt: "Enviar Mensagem",
-    en: "Send Message"
+    pt: 'Enviar Mensagem',
+    en: 'Send Message',
   },
   aboutTitle: {
-    pt: "Sobre Mim",
-    en: "About Me"
+    pt: 'Sobre Mim',
+    en: 'About Me',
   },
   aboutDescription: {
-    pt: "Sou um desenvolvedor apaixonado por tecnologia e inovação. Com anos de experiência criando soluções digitais que fazem a diferença, transformo ideias complexas em interfaces simples e funcionais.",
-    en: "I'm a developer passionate about technology and innovation. With years of experience creating digital solutions that make a difference, I transform complex ideas into simple and functional interfaces."
+    pt: 'Sou formado em Sistemas de Informacao e atuo como desenvolvedor full stack, criando solucoes digitais para clientes, empresas e projetos em parceria.',
+    en: 'I have a degree in Information Systems and work as a full stack developer, creating digital solutions for clients, companies and partnership projects.',
   },
   projectsCompleted: {
-    pt: "Projetos Concluídos",
-    en: "Projects Completed"
+    pt: 'Projetos Concluidos',
+    en: 'Projects Completed',
   },
   happyClients: {
-    pt: "Clientes Satisfeitos",
-    en: "Happy Clients"
+    pt: 'Clientes Satisfeitos',
+    en: 'Happy Clients',
   },
   yearsExperience: {
-    pt: "Anos de Experiência",
-    en: "Years Experience"
+    pt: 'Anos de Experiencia',
+    en: 'Years Experience',
   },
   linesOfCode: {
-    pt: "Linhas de Código",
-    en: "Lines of Code"
+    pt: 'Linhas de Codigo',
+    en: 'Lines of Code',
   },
   skillsTitle: {
-    pt: "Minhas Habilidades",
-    en: "My Skills"
+    pt: 'Minhas Habilidades',
+    en: 'My Skills',
   },
   myStoryTitle: {
-    pt: "Minha História",
-    en: "My Story"
+    pt: 'Minha Historia',
+    en: 'My Story',
   },
   storyParagraph1: {
-    pt: "Minha jornada na programação começou há mais de 5 anos, quando descobri a magia de transformar linhas de código em soluções reais. Desde então, tenho me dedicado a aprender constantemente e a aplicar as melhores práticas do mercado.",
-    en: "My programming journey began over 5 years ago, when I discovered the magic of transforming lines of code into real solutions. Since then, I have been constantly learning and applying the best practices in the market."
+    pt: 'Sou formado em Sistemas de Informacao e construo minha trajetoria criando solucoes digitais que conectam tecnologia, organizacao e impacto real.',
+    en: 'I have a degree in Information Systems and I build my career by creating digital solutions that connect technology, organization and real impact.',
   },
   storyParagraph2: {
-    pt: "Especializo-me em desenvolvimento full-stack, com foco especial em tecnologias modernas como React, Node.js e bancos de dados relacionais. Acredito que a tecnologia deve ser acessível e que boas interfaces fazem toda a diferença na experiência do usuário.",
-    en: "I specialize in full-stack development, with a special focus on modern technologies like React, Node.js and relational databases. I believe that technology should be accessible and that good interfaces make all the difference in user experience."
+    pt: 'Atuo como desenvolvedor freelancer, transformando ideias em sistemas web funcionais, modernos e alinhados as necessidades de cada projeto.',
+    en: "I work as a freelance developer, turning ideas into functional, modern web systems aligned with each project's needs.",
   },
   storyParagraph3: {
-    pt: "Quando não estou programando, gosto de estudar novas tecnologias, contribuir para projetos open source e compartilhar conhecimento com a comunidade de desenvolvedores. Estou sempre em busca de novos desafios que me permitam crescer profissionalmente.",
-    en: "When I'm not programming, I like to study new technologies, contribute to open source projects and share knowledge with the developer community. I'm always looking for new challenges that allow me to grow professionally."
-  }
+    pt: 'Tambem atuo como desenvolvedor para a Bit Solucoes, em parceria com o Sebrae, participando de iniciativas que aproximam tecnologia, negocios e desenvolvimento regional.',
+    en: 'I also work as a developer for Bit Solucoes, in partnership with Sebrae, contributing to initiatives that bring technology, business and regional development closer together.',
+  },
+  myExperienceTitle: {
+    pt: 'Minha Experiencia',
+    en: 'My Experience',
+  },
+  experienceParagraph1: {
+    pt: 'Minha experiencia combina desenvolvimento freelancer e atuacao em projetos profissionais, sempre com foco em entregar solucoes claras, estaveis e bem estruturadas.',
+    en: 'My experience combines freelance development and professional projects, always focused on delivering clear, stable and well-structured solutions.',
+  },
+  experienceParagraph2: {
+    pt: 'Tenho experiencia no desenvolvimento de sistemas web, APIs, interfaces responsivas, dashboards e fluxos de negocio para diferentes tipos de aplicacao.',
+    en: 'I have experience building web systems, APIs, responsive interfaces, dashboards and business flows for different kinds of applications.',
+  },
+  experienceParagraph3: {
+    pt: 'Na parceria com a Bit Solucoes e o Sebrae, venho ampliando minha vivencia com projetos voltados a empresas, processos reais e necessidades praticas do mercado.',
+    en: 'Through the partnership with Bit Solucoes and Sebrae, I have expanded my experience with projects focused on companies, real processes and practical market needs.',
+  },
 };
 
 interface LanguageContextType {
