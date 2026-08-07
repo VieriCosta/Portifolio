@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
@@ -8,43 +7,103 @@ import { Label } from './ui/label';
 import { Mail, Phone, MapPin, Send } from 'lucide-react';
 
 const ContactForm = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const contactEndpoint = import.meta.env.VITE_CONTACT_ENDPOINT as string | undefined;
   const [formData, setFormData] = useState({
     name: '',
     email: '',
     subject: '',
-    message: ''
+    message: '',
   });
+  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
+
+  const feedback = {
+    pt: {
+      loading: 'Enviando mensagem...',
+      success: 'Mensagem enviada com sucesso! Vou responder assim que possivel.',
+      error: 'Nao foi possivel enviar automaticamente. Seu app de email foi aberto como alternativa.',
+    },
+    en: {
+      loading: 'Sending message...',
+      success: 'Message sent successfully! I will reply as soon as possible.',
+      error: 'Automatic sending failed. Your email app was opened as an alternative.',
+    },
+  };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData({
       ...formData,
-      [e.target.name]: e.target.value
+      [e.target.name]: e.target.value,
     });
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const openEmailFallback = () => {
+    const body = [
+      `Nome: ${formData.name}`,
+      `E-mail: ${formData.email}`,
+      '',
+      formData.message,
+    ].join('\n');
+
+    window.location.href = `mailto:viericostayt@gmail.com?subject=${encodeURIComponent(
+      formData.subject
+    )}&body=${encodeURIComponent(body)}`;
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log('Form submitted:', formData);
-    // Aqui você implementaria o envio do formulário
+    setStatus('loading');
+
+    if (!contactEndpoint) {
+      openEmailFallback();
+      setStatus('error');
+      return;
+    }
+
+    try {
+      const response = await fetch(contactEndpoint, {
+        method: 'POST',
+        headers: {
+          Accept: 'application/json',
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          subject: formData.subject,
+          message: formData.message,
+          _replyto: formData.email,
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error('Failed to send message');
+      }
+
+      setFormData({ name: '', email: '', subject: '', message: '' });
+      setStatus('success');
+    } catch (error) {
+      openEmailFallback();
+      setStatus('error');
+    }
   };
 
   const contactInfo = [
     {
       icon: Mail,
       label: 'Email',
-      value: 'viericostayt@gmail.com'
+      value: 'viericostayt@gmail.com',
     },
     {
       icon: Phone,
       label: 'Telefone',
-      value: '+55 (83) 99650-8769'
+      value: '+55 (83) 99650-8769',
     },
     {
       icon: MapPin,
-      label: 'Localização',
-      value: 'Pocinhos, PB - Brasil'
-    }
+      label: 'Localizacao',
+      value: 'Pocinhos, PB - Brasil',
+    },
   ];
 
   return (
@@ -59,7 +118,6 @@ const ContactForm = () => {
       </div>
 
       <div className="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
-        {/* Informações de Contato */}
         <div className="space-y-8">
           <Card className="bg-white/10 backdrop-blur-md border-white/20 text-white">
             <CardHeader>
@@ -87,7 +145,6 @@ const ContactForm = () => {
           </div>
         </div>
 
-        {/* Formulário de Contato */}
         <Card className="bg-white/10 backdrop-blur-md border-white/20">
           <CardHeader>
             <CardTitle className="text-white">{t('sendMessage')}</CardTitle>
@@ -122,7 +179,7 @@ const ContactForm = () => {
                   />
                 </div>
               </div>
-              
+
               <div>
                 <Label htmlFor="subject" className="text-white/80">{t('subject')}</Label>
                 <Input
@@ -150,13 +207,20 @@ const ContactForm = () => {
                 />
               </div>
 
-              <Button 
-                type="submit" 
+              <Button
+                type="submit"
+                disabled={status === 'loading'}
                 className="w-full bg-white/20 text-white hover:bg-white/30 transition-all duration-300"
               >
                 <Send size={16} />
-                {t('sendButton')}
+                {status === 'loading' ? feedback[language].loading : t('sendButton')}
               </Button>
+              {status === 'success' && (
+                <p className="text-center text-sm text-green-200">{feedback[language].success}</p>
+              )}
+              {status === 'error' && (
+                <p className="text-center text-sm text-yellow-100">{feedback[language].error}</p>
+              )}
             </form>
           </CardContent>
         </Card>
