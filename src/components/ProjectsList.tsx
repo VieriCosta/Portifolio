@@ -108,7 +108,7 @@ const ProjectsList = () => {
         <h1 className="text-4xl md:text-6xl font-bold text-white mb-6 animate-fade-in">
           {t('projectsTitle')}
         </h1>
-        <p className="text-xl text-white/80 max-w-2xl mx-auto animate-fade-in">
+        <p className="text-xl text-white/70 max-w-2xl mx-auto animate-fade-in">
           {t('projectsSubtitle')}
         </p>
       </div>
@@ -117,7 +117,7 @@ const ProjectsList = () => {
         {projects.map((project) => (
           <Card
             key={project.github}
-            className="bg-white/10 backdrop-blur-md border-white/20 text-white hover:bg-white/20 transition-all duration-300 hover:scale-105 overflow-hidden"
+            className="bg-white/[0.06] backdrop-blur-md border-white/15 text-white hover:bg-white/10 hover:border-white/35 transition-all duration-300 hover:scale-[1.02] overflow-hidden"
           >
             <div className="aspect-video overflow-hidden">
               <img
@@ -130,7 +130,7 @@ const ProjectsList = () => {
               <CardTitle className="text-white">
                 {t('language') === 'pt' ? project.titlePt : project.title}
               </CardTitle>
-              <CardDescription className="text-white/70">
+              <CardDescription className="text-white/60">
                 {t('language') === 'pt' ? project.descriptionPt : project.description}
               </CardDescription>
             </CardHeader>
@@ -139,7 +139,7 @@ const ProjectsList = () => {
                 {project.tech.map((tech) => (
                   <span
                     key={tech}
-                    className="px-2 py-1 bg-white/20 rounded-full text-sm text-white/90"
+                    className="px-2 py-1 bg-white/[0.06] border border-white/15 rounded-full text-sm text-white/80 hover:bg-white/15 hover:text-white transition-colors duration-300"
                   >
                     {tech}
                   </span>
@@ -149,7 +149,7 @@ const ProjectsList = () => {
                 <Button
                   variant="outline"
                   size="sm"
-                  className="border-white/30 text-white hover:bg-white/20 hover:text-white"
+                  className="border-white/25 text-white hover:bg-white/10 hover:border-white/50 hover:text-white"
                   asChild
                 >
                   <a href={project.github} target="_blank" rel="noopener noreferrer">
@@ -160,7 +160,7 @@ const ProjectsList = () => {
                 {project.demo && (
                   <Button
                     size="sm"
-                    className="bg-white/20 text-white hover:bg-white/30"
+                    className="bg-white/15 text-white hover:bg-white/25"
                     asChild
                   >
                     <a href={project.demo} target="_blank" rel="noopener noreferrer">

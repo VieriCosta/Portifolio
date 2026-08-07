@@ -13,7 +13,7 @@ const LanguageToggle = () => {
   return (
     <button
       onClick={toggleLanguage}
-      className="fixed top-6 right-24 z-50 flex items-center gap-2 px-4 py-3 rounded-full bg-white/10 backdrop-blur-md border border-white/20 hover:bg-white/20 transition-all duration-300 hover:scale-110 group"
+      className="fixed top-6 right-24 z-50 flex items-center gap-2 px-4 py-3 rounded-full bg-white/[0.06] backdrop-blur-md border border-white/15 hover:bg-white/15 hover:border-white/40 transition-all duration-300 hover:scale-110 group"
       aria-label="Toggle language"
     >
       <Globe 

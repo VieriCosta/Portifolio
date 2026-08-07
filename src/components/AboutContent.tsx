@@ -8,7 +8,7 @@ const AboutContent = () => {
   const { t, language } = useLanguage();
 
   const Highlight = ({ children }: { children: React.ReactNode }) => (
-    <strong className="font-semibold text-blue-100">{children}</strong>
+    <strong className="font-semibold text-white">{children}</strong>
   );
 
   const storyContent = {
@@ -170,7 +170,7 @@ const AboutContent = () => {
         <h1 className="text-4xl md:text-6xl font-bold text-white mb-6 animate-fade-in">
           {t('aboutTitle')}
         </h1>
-        <p className="text-xl text-white/80 max-w-3xl mx-auto animate-fade-in leading-relaxed">
+        <p className="text-xl text-white/70 max-w-3xl mx-auto animate-fade-in leading-relaxed">
           {t('aboutDescription')}
         </p>
       </div>
@@ -180,12 +180,12 @@ const AboutContent = () => {
         {stats.map((stat, index) => (
           <Card 
             key={index}
-            className="bg-white/10 backdrop-blur-md border-white/20 text-white text-center hover:bg-white/20 transition-all duration-300 hover:scale-105"
+            className="bg-white/[0.06] backdrop-blur-md border-white/15 text-white text-center hover:bg-white/10 hover:border-white/35 transition-all duration-300 hover:scale-[1.02]"
           >
             <CardContent className="p-6">
-              <stat.icon size={32} className="mx-auto mb-4 text-blue-200" />
+              <stat.icon size={32} className="mx-auto mb-4 text-white/80" />
               <div className="text-2xl font-bold text-white mb-2">{stat.number}</div>
-              <div className="text-white/70 text-sm">{t(stat.labelKey)}</div>
+              <div className="text-white/60 text-sm">{t(stat.labelKey)}</div>
             </CardContent>
           </Card>
         ))}
@@ -200,10 +200,10 @@ const AboutContent = () => {
           {skills.map((skill, index) => (
             <Card 
               key={index}
-              className="bg-white/10 backdrop-blur-md border-white/20 text-white hover:bg-white/20 transition-all duration-300 hover:scale-105"
+              className="bg-white/[0.06] backdrop-blur-md border-white/15 text-white hover:bg-white/10 hover:border-white/35 transition-all duration-300 hover:scale-[1.02]"
             >
               <CardHeader className="text-center">
-                <skill.icon size={48} className="mx-auto mb-4 text-purple-200" />
+                <skill.icon size={48} className="mx-auto mb-4 text-white/80" />
                 <CardTitle className="text-white">{skill.name}</CardTitle>
               </CardHeader>
               <CardContent>
@@ -211,7 +211,7 @@ const AboutContent = () => {
                   {skill.items.map((item, itemIndex) => (
                     <span 
                       key={itemIndex}
-                      className="px-3 py-1 bg-white/20 rounded-full text-sm text-white/90"
+                      className="px-3 py-1 bg-white/[0.06] border border-white/15 rounded-full text-sm text-white/80 hover:bg-white/15 hover:text-white transition-colors duration-300"
                     >
                       {item}
                     </span>
@@ -225,14 +225,14 @@ const AboutContent = () => {
 
       <div className="space-y-8 max-w-4xl mx-auto">
         {/* Personal Story Section */}
-        <Card className="bg-white/10 backdrop-blur-md border-white/20 text-white">
+        <Card className="bg-white/[0.06] backdrop-blur-md border-white/15 text-white">
           <CardHeader>
             <CardTitle className="text-2xl text-center text-white">
               {t('myStoryTitle')}
             </CardTitle>
           </CardHeader>
           <CardContent className="p-8">
-            <div className="space-y-6 text-white/90 leading-relaxed">
+            <div className="space-y-6 text-white/75 leading-relaxed">
               {storyContent[language].map((paragraph, index) => (
                 <p key={index}>{paragraph}</p>
               ))}
@@ -241,14 +241,14 @@ const AboutContent = () => {
         </Card>
 
         {/* Experience Section */}
-        <Card className="bg-white/10 backdrop-blur-md border-white/20 text-white">
+        <Card className="bg-white/[0.06] backdrop-blur-md border-white/15 text-white">
           <CardHeader>
             <CardTitle className="text-2xl text-center text-white">
               {t('myExperienceTitle')}
             </CardTitle>
           </CardHeader>
           <CardContent className="p-8">
-            <div className="space-y-6 text-white/90 leading-relaxed">
+            <div className="space-y-6 text-white/75 leading-relaxed">
               {experienceContent[language].map((paragraph, index) => (
                 <p key={index}>{paragraph}</p>
               ))}

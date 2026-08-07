@@ -22,10 +22,10 @@ const Navigation = () => {
           <Link
             key={path}
             to={path}
-            className={`p-3 rounded-full backdrop-blur-md border border-white/20 transition-all duration-300 hover:scale-110 group ${
+            className={`p-3 rounded-full backdrop-blur-md border border-white/15 transition-all duration-300 hover:scale-110 group ${
               location.pathname === path
-                ? 'bg-white/20 text-white'
-                : 'bg-white/10 text-white/80 hover:bg-white/20 hover:text-white'
+                ? 'bg-white text-black'
+                : 'bg-white/[0.06] text-white/70 hover:bg-white/15 hover:text-white hover:border-white/40'
             }`}
             aria-label={t(key)}
           >

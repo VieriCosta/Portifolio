@@ -112,25 +112,25 @@ const ContactForm = () => {
         <h1 className="text-4xl md:text-6xl font-bold text-white mb-6 animate-fade-in">
           {t('contactTitle')}
         </h1>
-        <p className="text-xl text-white/80 max-w-2xl mx-auto animate-fade-in">
+        <p className="text-xl text-white/70 max-w-2xl mx-auto animate-fade-in">
           {t('contactSubtitle')}
         </p>
       </div>
 
       <div className="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
         <div className="space-y-8">
-          <Card className="bg-white/10 backdrop-blur-md border-white/20 text-white">
+          <Card className="bg-white/[0.06] backdrop-blur-md border-white/15 text-white">
             <CardHeader>
               <CardTitle className="text-white">{t('contactInfo')}</CardTitle>
             </CardHeader>
             <CardContent className="space-y-6">
               {contactInfo.map((info, index) => (
                 <div key={index} className="flex items-center gap-4">
-                  <div className="p-3 bg-white/20 rounded-full">
+                  <div className="p-3 bg-white/[0.08] border border-white/15 rounded-full">
                     <info.icon size={20} className="text-white" />
                   </div>
                   <div>
-                    <p className="text-white/70 text-sm">{info.label}</p>
+                    <p className="text-white/60 text-sm">{info.label}</p>
                     <p className="text-white font-medium">{info.value}</p>
                   </div>
                 </div>
@@ -138,14 +138,14 @@ const ContactForm = () => {
             </CardContent>
           </Card>
 
-          <div className="text-white/80">
+          <div className="text-white/70">
             <h3 className="text-xl font-semibold text-white mb-4">{t('availability')}</h3>
             <p className="mb-2">{t('availabilityText')}</p>
             <p>{t('responseTime')}</p>
           </div>
         </div>
 
-        <Card className="bg-white/10 backdrop-blur-md border-white/20">
+        <Card className="bg-white/[0.06] backdrop-blur-md border-white/15">
           <CardHeader>
             <CardTitle className="text-white">{t('sendMessage')}</CardTitle>
           </CardHeader>
@@ -160,7 +160,7 @@ const ContactForm = () => {
                     type="text"
                     value={formData.name}
                     onChange={handleChange}
-                    className="bg-white/10 border-white/30 text-white placeholder:text-white/50"
+                    className="bg-white/[0.06] border-white/20 text-white placeholder:text-white/45 focus-visible:ring-white/40"
                     placeholder={t('namePlaceholder')}
                     required
                   />
@@ -173,7 +173,7 @@ const ContactForm = () => {
                     type="email"
                     value={formData.email}
                     onChange={handleChange}
-                    className="bg-white/10 border-white/30 text-white placeholder:text-white/50"
+                    className="bg-white/[0.06] border-white/20 text-white placeholder:text-white/45 focus-visible:ring-white/40"
                     placeholder={t('emailPlaceholder')}
                     required
                   />
@@ -188,7 +188,7 @@ const ContactForm = () => {
                   type="text"
                   value={formData.subject}
                   onChange={handleChange}
-                  className="bg-white/10 border-white/30 text-white placeholder:text-white/50"
+                  className="bg-white/[0.06] border-white/20 text-white placeholder:text-white/45 focus-visible:ring-white/40"
                   placeholder={t('subjectPlaceholder')}
                   required
                 />
@@ -201,7 +201,7 @@ const ContactForm = () => {
                   name="message"
                   value={formData.message}
                   onChange={handleChange}
-                  className="w-full min-h-32 px-3 py-2 bg-white/10 border border-white/30 rounded-md text-white placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-white/50"
+                  className="w-full min-h-32 px-3 py-2 bg-white/[0.06] border border-white/20 rounded-md text-white placeholder:text-white/45 focus:outline-none focus:ring-2 focus:ring-white/40"
                   placeholder={t('messagePlaceholder')}
                   required
                 />
@@ -210,7 +210,7 @@ const ContactForm = () => {
               <Button
                 type="submit"
                 disabled={status === 'loading'}
-                className="w-full bg-white/20 text-white hover:bg-white/30 transition-all duration-300"
+                className="w-full bg-white text-black hover:bg-neutral-200 transition-all duration-300"
               >
                 <Send size={16} />
                 {status === 'loading' ? feedback[language].loading : t('sendButton')}
@@ -219,7 +219,7 @@ const ContactForm = () => {
                 <p className="text-center text-sm text-green-200">{feedback[language].success}</p>
               )}
               {status === 'error' && (
-                <p className="text-center text-sm text-yellow-100">{feedback[language].error}</p>
+                <p className="text-center text-sm text-white/70">{feedback[language].error}</p>
               )}
             </form>
           </CardContent>

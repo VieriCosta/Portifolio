@@ -10,13 +10,12 @@ const Hero = () => {
   return (
     <section className="min-h-screen flex items-center justify-center relative overflow-hidden">
       {/* Background Gradient */}
-      <div className="absolute inset-0 bg-gradient-to-br from-blue-600 via-purple-600 to-pink-600 dark:from-gray-900 dark:via-purple-900 dark:to-gray-800 transition-all duration-1000"></div>
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,#1f1f1f_0%,#0b0b0b_42%,#000_100%)] transition-all duration-1000"></div>
       
       {/* Animated Background Elements */}
       <div className="absolute inset-0">
-        <div className="absolute top-1/4 left-1/4 w-64 h-64 bg-white/5 rounded-full blur-3xl animate-pulse"></div>
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl animate-pulse delay-1000"></div>
-        <div className="absolute top-1/2 right-1/3 w-48 h-48 bg-pink-500/10 rounded-full blur-2xl animate-pulse delay-500"></div>
+        <div className="absolute inset-x-0 top-0 h-px bg-white/20"></div>
+        <div className="absolute inset-x-0 bottom-0 h-px bg-white/10"></div>
       </div>
 
       {/* Content */}
@@ -24,11 +23,11 @@ const Hero = () => {
         {/* Profile Image */}
         <div className="mb-8 flex justify-center">
           <div className="relative group">
-            <div className="absolute -inset-4 bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 rounded-full blur-lg opacity-70 group-hover:opacity-100 transition-opacity duration-300 animate-pulse"></div>
+            <div className="absolute -inset-3 rounded-full border border-white/20 bg-white/5 blur-sm opacity-80 transition-opacity duration-300 group-hover:opacity-100"></div>
             <img
               src="/fotoperfil.jpeg"
               alt="Vieri Costa"
-              className="relative w-48 h-48 md:w-56 md:h-56 rounded-full object-cover border-4 border-white/20 shadow-2xl group-hover:scale-105 transition-transform duration-300"
+              className="relative w-48 h-48 md:w-56 md:h-56 rounded-full object-cover border-4 border-white/20 shadow-2xl shadow-black/60 grayscale-[12%] group-hover:scale-105 transition-transform duration-300"
             />
           </div>
         </div>
@@ -40,17 +39,17 @@ const Hero = () => {
               {t('greeting')}
             </p>
             <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white animate-fade-in delay-300">
-              <span className="bg-gradient-to-r from-white via-blue-100 to-purple-100 bg-clip-text text-transparent">
+              <span className="text-white">
                 Vieri Costa
               </span>
             </h1>
           </div>
 
-          <h2 className="text-xl md:text-2xl lg:text-3xl font-semibold text-blue-100 animate-fade-in delay-500">
+          <h2 className="text-xl md:text-2xl lg:text-3xl font-semibold text-white/85 animate-fade-in delay-500">
             {t('role')}
           </h2>
 
-          <p className="text-white/90 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed animate-fade-in delay-700">
+          <p className="text-white/70 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed animate-fade-in delay-700">
             {t('description')}
           </p>
 
@@ -58,14 +57,14 @@ const Hero = () => {
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mt-8 animate-fade-in delay-1000">
             <Link 
               to="/contact"
-              className="group px-8 py-4 bg-white text-purple-600 font-semibold rounded-full hover:bg-blue-50 transition-all duration-300 hover:scale-105 hover:shadow-2xl flex items-center gap-2"
+              className="group px-8 py-4 bg-white text-black font-semibold rounded-full hover:bg-neutral-200 transition-all duration-300 hover:scale-105 hover:shadow-2xl flex items-center gap-2"
             >
               <Mail size={20} className="group-hover:rotate-12 transition-transform duration-300" />
               {t('contact')}
             </Link>
             <Link 
               to="/projects"
-              className="group px-8 py-4 bg-transparent border-2 border-white/30 text-white font-semibold rounded-full hover:bg-white/10 hover:border-white/50 transition-all duration-300 hover:scale-105 flex items-center gap-2"
+              className="group px-8 py-4 bg-transparent border-2 border-white/25 text-white font-semibold rounded-full hover:bg-white/10 hover:border-white/60 transition-all duration-300 hover:scale-105 flex items-center gap-2"
             >
               <Download size={20} className="group-hover:translate-y-1 transition-transform duration-300" />
               {t('projects')}
@@ -82,7 +81,7 @@ const Hero = () => {
               <a
                 key={label}
                 href={href}
-                className="group p-3 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 hover:border-white/40 transition-all duration-300 hover:scale-110"
+                className="group p-3 rounded-full bg-white/[0.06] hover:bg-white/15 border border-white/15 hover:border-white/50 transition-all duration-300 hover:scale-110"
                 aria-label={label}
                 style={{ animationDelay: `${1400 + index * 200}ms` }}
               >
