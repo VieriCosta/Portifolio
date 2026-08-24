@@ -13,14 +13,15 @@ const LanguageToggle = () => {
   return (
     <button
       onClick={toggleLanguage}
-      className="fixed top-6 right-24 z-50 flex items-center gap-2 px-4 py-3 rounded-full bg-white/[0.06] backdrop-blur-md border border-white/15 hover:bg-white/15 hover:border-white/40 transition-all duration-300 hover:scale-110 group"
+      className="group fixed right-24 top-6 z-50 flex items-center gap-2 rounded-full border border-fuchsia-200/20 bg-[#050412]/70 px-4 py-3 shadow-[0_0_26px_rgba(217,70,239,0.14)] backdrop-blur-xl transition-all duration-300 hover:scale-110 hover:border-fuchsia-200/60 hover:bg-fuchsia-300/15 hover:shadow-[0_0_28px_rgba(240,171,252,0.22)]"
       aria-label="Toggle language"
+      title="Toggle language"
     >
       <Globe 
-        className="text-white/80 group-hover:text-white transition-colors duration-300" 
+        className="text-fuchsia-50/80 transition-colors duration-300 group-hover:text-fuchsia-100"
         size={20} 
       />
-      <span className="text-white/80 group-hover:text-white font-medium text-sm transition-colors duration-300">
+      <span className="text-sm font-semibold text-fuchsia-50/80 transition-colors duration-300 group-hover:text-fuchsia-100">
         {language.toUpperCase()}
       </span>
     </button>

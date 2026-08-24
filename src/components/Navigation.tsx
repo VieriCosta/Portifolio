@@ -1,33 +1,127 @@
 
-import React from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import React, { useEffect, useRef, useState } from 'react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useLanguage } from '../contexts/LanguageContext';
-import { Home, FolderOpen, Contact, User } from 'lucide-react';
+import { BriefcaseBusiness, Home, FolderOpen, Contact, User } from 'lucide-react';
 
 const Navigation = () => {
   const { t } = useLanguage();
   const location = useLocation();
+  const navigate = useNavigate();
+  const [activeSection, setActiveSection] = useState('home');
+  const scrollAnimationRef = useRef<number>();
 
   const navItems = [
-    { path: '/', icon: Home, key: 'home' },
-    { path: '/about', icon: User, key: 'about' },
-    { path: '/projects', icon: FolderOpen, key: 'projects' },
-    { path: '/contact', icon: Contact, key: 'contact' }
+    { path: '/', icon: Home, key: 'home', sectionId: 'home' },
+    { path: '/', icon: User, key: 'about', sectionId: 'about' },
+    { path: '/', icon: BriefcaseBusiness, key: 'timeline', sectionId: 'timeline' },
+    { path: '/', icon: FolderOpen, key: 'projects', sectionId: 'projects' },
+    { path: '/', icon: Contact, key: 'contact', sectionId: 'contact' }
   ];
 
+  const smoothScrollTo = (targetY: number, duration = 650) => {
+    if (scrollAnimationRef.current) {
+      window.cancelAnimationFrame(scrollAnimationRef.current);
+    }
+
+    const startY = window.scrollY;
+    const distance = targetY - startY;
+    const startTime = performance.now();
+    const easeOutCubic = (progress: number) => 1 - Math.pow(1 - progress, 3);
+
+    const animate = (currentTime: number) => {
+      const elapsed = currentTime - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+
+      window.scrollTo(0, startY + distance * easeOutCubic(progress));
+
+      if (progress < 1) {
+        scrollAnimationRef.current = window.requestAnimationFrame(animate);
+      }
+    };
+
+    animate(startTime + 16);
+  };
+
+  useEffect(() => {
+    if (location.pathname !== '/') {
+      return;
+    }
+
+    const sectionIds = navItems.map((item) => item.sectionId);
+    let ticking = false;
+    const updateActiveSection = () => {
+      const currentSection =
+        sectionIds.find((sectionId) => {
+          const section = document.getElementById(sectionId);
+          if (!section) {
+            return false;
+          }
+
+          const rect = section.getBoundingClientRect();
+          return rect.top <= 180 && rect.bottom > 180;
+        }) || 'home';
+
+      setActiveSection(currentSection);
+    };
+    const requestActiveSectionUpdate = () => {
+      if (ticking) {
+        return;
+      }
+
+      ticking = true;
+      window.requestAnimationFrame(() => {
+        updateActiveSection();
+        ticking = false;
+      });
+    };
+
+    updateActiveSection();
+    window.addEventListener('scroll', requestActiveSectionUpdate, { passive: true });
+
+    return () => window.removeEventListener('scroll', requestActiveSectionUpdate);
+  }, [location.pathname]);
+
+  const scrollToSection = (sectionId: string) => {
+    const section = document.getElementById(sectionId);
+    setActiveSection(sectionId);
+
+    if (section) {
+      const targetY = section.getBoundingClientRect().top + window.scrollY;
+      smoothScrollTo(targetY);
+      window.history.replaceState(null, '', `/#${sectionId}`);
+      return;
+    }
+
+    navigate(`/#${sectionId}`);
+    window.setTimeout(() => {
+      const nextSection = document.getElementById(sectionId);
+
+      if (nextSection) {
+        const targetY = nextSection.getBoundingClientRect().top + window.scrollY;
+        smoothScrollTo(targetY);
+      }
+    }, 80);
+  };
+
   return (
-    <nav className="fixed top-6 left-6 z-50">
-      <div className="flex flex-col gap-2">
-        {navItems.map(({ path, icon: Icon, key }) => (
+    <nav className="fixed bottom-5 left-1/2 z-50 -translate-x-1/2 md:left-6 md:top-1/2 md:bottom-auto md:-translate-x-0 md:-translate-y-1/2">
+      <div className="flex gap-2 rounded-full border border-cyan-200/20 bg-[#050412]/70 p-2 shadow-[0_0_35px_rgba(34,211,238,0.18)] backdrop-blur-xl md:flex-col">
+        {navItems.map(({ path, icon: Icon, key, sectionId }) => (
           <Link
-            key={path}
+            key={sectionId}
             to={path}
-            className={`p-3 rounded-full backdrop-blur-md border border-white/15 transition-all duration-300 hover:scale-110 group ${
-              location.pathname === path
-                ? 'bg-white text-black'
-                : 'bg-white/[0.06] text-white/70 hover:bg-white/15 hover:text-white hover:border-white/40'
+            onClick={(event) => {
+              event.preventDefault();
+              scrollToSection(sectionId);
+            }}
+            className={`group relative p-3 rounded-full border transition-all duration-300 hover:scale-110 ${
+              activeSection === sectionId
+                ? 'bg-cyan-200 text-slate-950 border-cyan-100 shadow-[0_0_22px_rgba(103,232,249,0.48)]'
+                : 'bg-white/[0.06] text-cyan-50/70 border-white/10 hover:bg-fuchsia-300/15 hover:text-white hover:border-fuchsia-200/50 hover:shadow-[0_0_20px_rgba(240,171,252,0.2)]'
             }`}
             aria-label={t(key)}
+            title={t(key)}
           >
             <Icon size={20} />
           </Link>

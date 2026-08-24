@@ -1,104 +1,159 @@
 
 import React from 'react';
-import { Link } from 'react-router-dom';
 import { useLanguage } from '../contexts/LanguageContext';
-import { Mail, Github, Linkedin, Download } from 'lucide-react';
+import { Mail, Github, Linkedin, Rocket, Cpu, Sparkles, Terminal, FileDown } from 'lucide-react';
 
 const Hero = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const scrollToSection = (sectionId: string) => {
+    const section = document.getElementById(sectionId);
+
+    if (!section) {
+      return;
+    }
+
+    const startY = window.scrollY;
+    const targetY = section.getBoundingClientRect().top + window.scrollY;
+    const distance = targetY - startY;
+    const duration = 650;
+    const startTime = performance.now();
+    const easeOutCubic = (progress: number) => 1 - Math.pow(1 - progress, 3);
+
+    const animate = (currentTime: number) => {
+      const elapsed = currentTime - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+
+      window.scrollTo(0, startY + distance * easeOutCubic(progress));
+
+      if (progress < 1) {
+        window.requestAnimationFrame(animate);
+      }
+    };
+
+    animate(startTime + 16);
+    window.history.replaceState(null, '', `/#${sectionId}`);
+  };
 
   return (
-    <section className="min-h-screen flex items-center justify-center relative overflow-hidden">
-      {/* Background Gradient */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,#1f1f1f_0%,#0b0b0b_42%,#000_100%)] transition-all duration-1000"></div>
-      
-      {/* Animated Background Elements */}
-      <div className="absolute inset-0">
-        <div className="absolute inset-x-0 top-0 h-px bg-white/20"></div>
-        <div className="absolute inset-x-0 bottom-0 h-px bg-white/10"></div>
-      </div>
-
-      {/* Content */}
-      <div className="relative z-10 text-center px-6 max-w-4xl mx-auto">
-        {/* Profile Image */}
-        <div className="mb-8 flex justify-center">
-          <div className="relative group">
-            <div className="absolute -inset-3 rounded-full border border-white/20 bg-white/5 blur-sm opacity-80 transition-opacity duration-300 group-hover:opacity-100"></div>
-            <img
-              src="/fotoperfil.jpeg"
-              alt="Vieri Costa"
-              className="relative w-48 h-48 md:w-56 md:h-56 rounded-full object-cover border-4 border-white/20 shadow-2xl shadow-black/60 grayscale-[12%] group-hover:scale-105 transition-transform duration-300"
-            />
+    <section className="relative flex min-h-screen items-center justify-center overflow-hidden px-6 py-24">
+      <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-12 lg:grid-cols-[0.95fr_1.05fr]">
+        <div className="order-2 space-y-8 text-center lg:order-1 lg:text-left">
+          <div className="inline-flex items-center gap-2 rounded-full border border-cyan-200/30 bg-cyan-200/10 px-4 py-2 text-sm font-medium text-cyan-100 shadow-[0_0_24px_rgba(34,211,238,0.18)] backdrop-blur-xl">
+            <Sparkles size={16} className="text-fuchsia-200" />
+            Digital systems with neon precision
           </div>
-        </div>
 
-        {/* Text Content */}
-        <div className="space-y-6">
-          <div className="space-y-2">
-            <p className="text-white/80 text-lg md:text-xl font-light animate-fade-in">
+          <div className="space-y-3">
+            <p className="text-lg font-light text-cyan-50/80 md:text-xl animate-fade-in">
               {t('greeting')}
             </p>
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white animate-fade-in delay-300">
-              <span className="text-white">
-                Vieri Costa
-              </span>
+            <h1 className="text-5xl font-black leading-tight md:text-7xl lg:text-8xl animate-fade-in delay-300">
+              <span className="holo-text">Vieri Costa</span>
             </h1>
           </div>
 
-          <h2 className="text-xl md:text-2xl lg:text-3xl font-semibold text-white/85 animate-fade-in delay-500">
+          <h2 className="text-2xl font-semibold text-fuchsia-100 md:text-3xl lg:text-4xl animate-fade-in delay-500">
             {t('role')}
           </h2>
 
-          <p className="text-white/70 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed animate-fade-in delay-700">
+          <p className="mx-auto max-w-2xl text-lg leading-relaxed text-cyan-50/70 md:text-xl lg:mx-0 animate-fade-in delay-700">
             {t('description')}
           </p>
 
-          {/* Action Buttons */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mt-8 animate-fade-in delay-1000">
-            <Link 
-              to="/contact"
-              className="group px-8 py-4 bg-white text-black font-semibold rounded-full hover:bg-neutral-200 transition-all duration-300 hover:scale-105 hover:shadow-2xl flex items-center gap-2"
-            >
-              <Mail size={20} className="group-hover:rotate-12 transition-transform duration-300" />
-              {t('contact')}
-            </Link>
-            <Link 
-              to="/projects"
-              className="group px-8 py-4 bg-transparent border-2 border-white/25 text-white font-semibold rounded-full hover:bg-white/10 hover:border-white/60 transition-all duration-300 hover:scale-105 flex items-center gap-2"
-            >
-              <Download size={20} className="group-hover:translate-y-1 transition-transform duration-300" />
-              {t('projects')}
-            </Link>
+          <div className="flex flex-wrap justify-center gap-3 lg:justify-start">
+            {['React', 'Spring Boot', 'APIs', 'Automacoes'].map((skill) => (
+              <span
+                key={skill}
+                className="rounded-full border border-fuchsia-200/25 bg-fuchsia-300/10 px-4 py-2 text-sm font-medium text-fuchsia-50 shadow-[0_0_20px_rgba(217,70,239,0.12)]"
+              >
+                {skill}
+              </span>
+            ))}
           </div>
 
-          {/* Social Links */}
-          <div className="flex justify-center gap-6 mt-8 animate-fade-in delay-1200">
+          <div className="flex flex-col items-center gap-4 pt-2 sm:flex-row lg:justify-start animate-fade-in delay-1000">
+            <button type="button" onClick={() => scrollToSection('contact')} className="neon-button px-8 py-4">
+              <Mail size={20} />
+              {t('contact')}
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollToSection('projects')}
+              className="group inline-flex items-center justify-center gap-2 rounded-full border border-fuchsia-200/35 bg-white/[0.06] px-8 py-4 font-semibold text-white backdrop-blur-xl transition-all duration-300 hover:-translate-y-0.5 hover:border-fuchsia-200/70 hover:bg-fuchsia-300/15 hover:shadow-[0_0_30px_rgba(240,171,252,0.28)]"
+            >
+              <Rocket size={20} className="transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1" />
+              {t('projects')}
+            </button>
+            <a
+              href="/Vieri_Costa_Curriculo.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group inline-flex items-center justify-center gap-2 rounded-full border border-amber-200/35 bg-amber-200/10 px-8 py-4 font-semibold text-amber-50 backdrop-blur-xl transition-all duration-300 hover:-translate-y-0.5 hover:border-amber-100/70 hover:bg-amber-200/20 hover:shadow-[0_0_30px_rgba(253,224,71,0.25)]"
+            >
+              <FileDown size={20} className="transition-transform duration-300 group-hover:translate-y-1" />
+              {language === 'pt' ? 'Curriculo' : 'Resume'}
+            </a>
+          </div>
+
+          <div className="flex justify-center gap-4 pt-2 lg:justify-start animate-fade-in delay-1200">
             {[
               { icon: Github, href: "https://github.com/VieriCosta/", label: "GitHub" },
               { icon: Linkedin, href: "https://linkedin.com/in/vieri-costa/", label: "LinkedIn" },
-              { icon: Mail, href: "viericostayt@gmail.com", label: "Email" }
+              { icon: Mail, href: "mailto:viericostayt@gmail.com", label: "Email" }
             ].map(({ icon: Icon, href, label }, index) => (
               <a
                 key={label}
                 href={href}
-                className="group p-3 rounded-full bg-white/[0.06] hover:bg-white/15 border border-white/15 hover:border-white/50 transition-all duration-300 hover:scale-110"
+                className="group rounded-full border border-cyan-200/25 bg-white/[0.07] p-3 text-cyan-50 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-cyan-200/70 hover:bg-cyan-200/15 hover:shadow-[0_0_24px_rgba(103,232,249,0.28)]"
                 aria-label={label}
                 style={{ animationDelay: `${1400 + index * 200}ms` }}
               >
-                <Icon 
-                  size={24} 
-                  className="text-white/80 group-hover:text-white transition-colors duration-300 group-hover:rotate-12" 
-                />
+                <Icon size={24} className="transition-transform duration-300 group-hover:rotate-12" />
               </a>
             ))}
           </div>
         </div>
+
+        <div className="order-1 flex justify-center lg:order-2">
+          <div className="cyber-card group relative w-full max-w-sm rounded-[2rem] p-5">
+            <div className="absolute -right-8 top-8 rounded-full border border-amber-200/30 bg-amber-200/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.22em] text-amber-100 shadow-[0_0_30px_rgba(253,224,71,0.2)]">
+              online
+            </div>
+            <div className="absolute -left-5 bottom-20 rounded-full border border-cyan-200/30 bg-cyan-200/10 p-3 text-cyan-100 shadow-[0_0_30px_rgba(103,232,249,0.22)]">
+              <Cpu size={24} />
+            </div>
+            <div className="relative mx-auto aspect-square max-w-[19rem] overflow-hidden rounded-[1.5rem] border border-cyan-200/35 bg-cyan-200/10 shadow-[0_0_55px_rgba(34,211,238,0.22)]">
+            <img
+              src="/fotoperfil.jpeg"
+              alt="Vieri Costa"
+                className="h-full w-full object-cover grayscale-[8%] saturate-125 transition-transform duration-500 group-hover:scale-105"
+            />
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#03020a]/92 to-transparent p-5 pt-20">
+                <div className="flex items-center gap-2 text-left text-sm text-cyan-50/85">
+                  <Terminal size={16} className="text-cyan-200" />
+                  building_full_stack.exe
+                </div>
+              </div>
+            </div>
+            <div className="mt-5 grid grid-cols-3 gap-3 text-center">
+              {[
+                ['50+', 'builds'],
+                ['24h', 'reply'],
+                ['1M+', 'code'],
+              ].map(([value, label]) => (
+                <div key={label} className="rounded-2xl border border-white/10 bg-white/[0.055] px-3 py-3">
+                  <div className="text-lg font-black text-white">{value}</div>
+                  <div className="text-xs uppercase tracking-[0.18em] text-cyan-100/55">{label}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
       </div>
 
-      {/* Scroll Indicator */}
-      <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
-        <div className="w-6 h-10 border-2 border-white/30 rounded-full flex justify-center">
-          <div className="w-1 h-3 bg-white/60 rounded-full mt-2 animate-pulse"></div>
+      <div className="absolute bottom-8 left-1/2 hidden -translate-x-1/2 animate-bounce md:block">
+        <div className="flex h-12 w-7 justify-center rounded-full border-2 border-cyan-200/30 bg-cyan-200/5">
+          <div className="mt-2 h-3 w-1 rounded-full bg-cyan-100/80 shadow-[0_0_14px_rgba(103,232,249,0.85)] animate-pulse"></div>
         </div>
       </div>
     </section>

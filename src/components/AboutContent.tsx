@@ -2,13 +2,13 @@
 import React from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
-import { Code, Coffee, Database, Heart, ServerCog, Target, Trophy, Users } from 'lucide-react';
+import { Code, Database, Heart, Orbit, ServerCog, Target, Trophy, Users } from 'lucide-react';
 
 const AboutContent = () => {
   const { t, language } = useLanguage();
 
   const Highlight = ({ children }: { children: React.ReactNode }) => (
-    <strong className="font-semibold text-white">{children}</strong>
+    <strong className="font-semibold text-cyan-100">{children}</strong>
   );
 
   const storyContent = {
@@ -165,12 +165,16 @@ const AboutContent = () => {
   ];
 
   return (
-    <div className="container mx-auto px-6 py-20">
+    <div className="container relative z-10 mx-auto px-6 py-24 pb-32 md:pb-24">
       <div className="text-center mb-16">
-        <h1 className="text-4xl md:text-6xl font-bold text-white mb-6 animate-fade-in">
+        <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-fuchsia-200/25 bg-fuchsia-300/10 px-4 py-2 text-sm font-medium text-fuchsia-100 backdrop-blur-xl">
+          <Orbit size={16} className="text-cyan-200" />
+          Personal mainframe
+        </div>
+        <h1 className="holo-text text-4xl md:text-6xl font-black mb-6 animate-fade-in">
           {t('aboutTitle')}
         </h1>
-        <p className="text-xl text-white/70 max-w-3xl mx-auto animate-fade-in leading-relaxed">
+        <p className="text-xl text-cyan-50/70 max-w-3xl mx-auto animate-fade-in leading-relaxed">
           {t('aboutDescription')}
         </p>
       </div>
@@ -180,12 +184,12 @@ const AboutContent = () => {
         {stats.map((stat, index) => (
           <Card 
             key={index}
-            className="bg-white/[0.06] backdrop-blur-md border-white/15 text-white text-center hover:bg-white/10 hover:border-white/35 transition-all duration-300 hover:scale-[1.02]"
+            className="cyber-card rounded-3xl text-center"
           >
             <CardContent className="p-6">
-              <stat.icon size={32} className="mx-auto mb-4 text-white/80" />
-              <div className="text-2xl font-bold text-white mb-2">{stat.number}</div>
-              <div className="text-white/60 text-sm">{t(stat.labelKey)}</div>
+              <stat.icon size={32} className="mx-auto mb-4 text-cyan-100" />
+              <div className="text-3xl font-black holo-text mb-2">{stat.number}</div>
+              <div className="text-cyan-50/60 text-sm">{t(stat.labelKey)}</div>
             </CardContent>
           </Card>
         ))}
@@ -200,10 +204,10 @@ const AboutContent = () => {
           {skills.map((skill, index) => (
             <Card 
               key={index}
-              className="bg-white/[0.06] backdrop-blur-md border-white/15 text-white hover:bg-white/10 hover:border-white/35 transition-all duration-300 hover:scale-[1.02]"
+              className="cyber-card rounded-3xl"
             >
               <CardHeader className="text-center">
-                <skill.icon size={48} className="mx-auto mb-4 text-white/80" />
+                <skill.icon size={48} className="mx-auto mb-4 text-fuchsia-100" />
                 <CardTitle className="text-white">{skill.name}</CardTitle>
               </CardHeader>
               <CardContent>
@@ -211,7 +215,7 @@ const AboutContent = () => {
                   {skill.items.map((item, itemIndex) => (
                     <span 
                       key={itemIndex}
-                      className="px-3 py-1 bg-white/[0.06] border border-white/15 rounded-full text-sm text-white/80 hover:bg-white/15 hover:text-white transition-colors duration-300"
+                      className="px-3 py-1 bg-cyan-200/10 border border-cyan-100/20 rounded-full text-sm text-cyan-50/80 hover:bg-amber-200/15 hover:border-amber-100/40 hover:text-white transition-colors duration-300"
                     >
                       {item}
                     </span>
@@ -225,14 +229,14 @@ const AboutContent = () => {
 
       <div className="space-y-8 max-w-4xl mx-auto">
         {/* Personal Story Section */}
-        <Card className="bg-white/[0.06] backdrop-blur-md border-white/15 text-white">
+        <Card className="cyber-card rounded-3xl">
           <CardHeader>
             <CardTitle className="text-2xl text-center text-white">
               {t('myStoryTitle')}
             </CardTitle>
           </CardHeader>
           <CardContent className="p-8">
-            <div className="space-y-6 text-white/75 leading-relaxed">
+            <div className="space-y-6 text-cyan-50/75 leading-relaxed">
               {storyContent[language].map((paragraph, index) => (
                 <p key={index}>{paragraph}</p>
               ))}
@@ -241,14 +245,14 @@ const AboutContent = () => {
         </Card>
 
         {/* Experience Section */}
-        <Card className="bg-white/[0.06] backdrop-blur-md border-white/15 text-white">
+        <Card className="cyber-card rounded-3xl">
           <CardHeader>
             <CardTitle className="text-2xl text-center text-white">
               {t('myExperienceTitle')}
             </CardTitle>
           </CardHeader>
           <CardContent className="p-8">
-            <div className="space-y-6 text-white/75 leading-relaxed">
+            <div className="space-y-6 text-cyan-50/75 leading-relaxed">
               {experienceContent[language].map((paragraph, index) => (
                 <p key={index}>{paragraph}</p>
               ))}

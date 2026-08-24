@@ -4,7 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Label } from './ui/label';
-import { Mail, Phone, MapPin, Send } from 'lucide-react';
+import { Mail, Phone, MapPin, Send, RadioTower, MessageCircle } from 'lucide-react';
 
 const ContactForm = () => {
   const { t, language } = useLanguage();
@@ -105,32 +105,41 @@ const ContactForm = () => {
       value: 'Pocinhos, PB - Brasil',
     },
   ];
+  const whatsappMessage =
+    language === 'pt'
+      ? 'Ola Vieri, vim pelo seu portfolio e gostaria de conversar sobre um projeto.'
+      : 'Hello Vieri, I came from your portfolio and would like to talk about a project.';
+  const whatsappUrl = `https://wa.me/5583996508769?text=${encodeURIComponent(whatsappMessage)}`;
 
   return (
-    <div className="container mx-auto px-6 py-20">
+    <div className="container relative z-10 mx-auto px-6 py-24 pb-32 md:pb-24">
       <div className="text-center mb-16">
-        <h1 className="text-4xl md:text-6xl font-bold text-white mb-6 animate-fade-in">
+        <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-amber-200/25 bg-amber-200/10 px-4 py-2 text-sm font-medium text-amber-100 backdrop-blur-xl">
+          <RadioTower size={16} className="text-cyan-200" />
+          Open signal
+        </div>
+        <h1 className="holo-text text-4xl md:text-6xl font-black mb-6 animate-fade-in">
           {t('contactTitle')}
         </h1>
-        <p className="text-xl text-white/70 max-w-2xl mx-auto animate-fade-in">
+        <p className="text-xl text-cyan-50/70 max-w-2xl mx-auto animate-fade-in">
           {t('contactSubtitle')}
         </p>
       </div>
 
       <div className="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
         <div className="space-y-8">
-          <Card className="bg-white/[0.06] backdrop-blur-md border-white/15 text-white">
+          <Card className="cyber-card rounded-3xl">
             <CardHeader>
               <CardTitle className="text-white">{t('contactInfo')}</CardTitle>
             </CardHeader>
             <CardContent className="space-y-6">
               {contactInfo.map((info, index) => (
                 <div key={index} className="flex items-center gap-4">
-                  <div className="p-3 bg-white/[0.08] border border-white/15 rounded-full">
-                    <info.icon size={20} className="text-white" />
+                  <div className="p-3 bg-cyan-200/10 border border-cyan-100/25 rounded-full shadow-[0_0_18px_rgba(103,232,249,0.16)]">
+                    <info.icon size={20} className="text-cyan-100" />
                   </div>
                   <div>
-                    <p className="text-white/60 text-sm">{info.label}</p>
+                    <p className="text-cyan-50/55 text-sm">{info.label}</p>
                     <p className="text-white font-medium">{info.value}</p>
                   </div>
                 </div>
@@ -138,14 +147,24 @@ const ContactForm = () => {
             </CardContent>
           </Card>
 
-          <div className="text-white/70">
+          <div className="rounded-3xl border border-fuchsia-200/20 bg-fuchsia-300/10 p-6 text-cyan-50/70 backdrop-blur-xl shadow-[0_0_28px_rgba(217,70,239,0.12)]">
             <h3 className="text-xl font-semibold text-white mb-4">{t('availability')}</h3>
             <p className="mb-2">{t('availabilityText')}</p>
             <p>{t('responseTime')}</p>
           </div>
+
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group flex items-center justify-center gap-3 rounded-full border border-emerald-200/40 bg-emerald-300 px-6 py-4 font-bold text-emerald-950 shadow-[0_0_28px_rgba(110,231,183,0.3)] transition-all duration-300 hover:-translate-y-1 hover:bg-cyan-300 hover:shadow-[0_0_36px_rgba(103,232,249,0.35)]"
+          >
+            <MessageCircle size={22} className="transition-transform duration-300 group-hover:rotate-12" />
+            {language === 'pt' ? 'Chamar no WhatsApp' : 'Message on WhatsApp'}
+          </a>
         </div>
 
-        <Card className="bg-white/[0.06] backdrop-blur-md border-white/15">
+        <Card className="cyber-card rounded-3xl">
           <CardHeader>
             <CardTitle className="text-white">{t('sendMessage')}</CardTitle>
           </CardHeader>
@@ -160,7 +179,7 @@ const ContactForm = () => {
                     type="text"
                     value={formData.name}
                     onChange={handleChange}
-                    className="bg-white/[0.06] border-white/20 text-white placeholder:text-white/45 focus-visible:ring-white/40"
+                    className="glass-input"
                     placeholder={t('namePlaceholder')}
                     required
                   />
@@ -173,7 +192,7 @@ const ContactForm = () => {
                     type="email"
                     value={formData.email}
                     onChange={handleChange}
-                    className="bg-white/[0.06] border-white/20 text-white placeholder:text-white/45 focus-visible:ring-white/40"
+                    className="glass-input"
                     placeholder={t('emailPlaceholder')}
                     required
                   />
@@ -188,7 +207,7 @@ const ContactForm = () => {
                   type="text"
                   value={formData.subject}
                   onChange={handleChange}
-                  className="bg-white/[0.06] border-white/20 text-white placeholder:text-white/45 focus-visible:ring-white/40"
+                  className="glass-input"
                   placeholder={t('subjectPlaceholder')}
                   required
                 />
@@ -201,7 +220,7 @@ const ContactForm = () => {
                   name="message"
                   value={formData.message}
                   onChange={handleChange}
-                  className="w-full min-h-32 px-3 py-2 bg-white/[0.06] border border-white/20 rounded-md text-white placeholder:text-white/45 focus:outline-none focus:ring-2 focus:ring-white/40"
+                  className="glass-input w-full min-h-32 px-3 py-2 rounded-md focus:outline-none focus:ring-2"
                   placeholder={t('messagePlaceholder')}
                   required
                 />
@@ -210,7 +229,7 @@ const ContactForm = () => {
               <Button
                 type="submit"
                 disabled={status === 'loading'}
-                className="w-full bg-white text-black hover:bg-neutral-200 transition-all duration-300"
+                className="neon-button w-full py-6"
               >
                 <Send size={16} />
                 {status === 'loading' ? feedback[language].loading : t('sendButton')}

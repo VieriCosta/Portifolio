@@ -2,7 +2,7 @@ import React from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
 import { Button } from './ui/button';
-import { ExternalLink, Github } from 'lucide-react';
+import { ExternalLink, Github, Layers3 } from 'lucide-react';
 
 type Project = {
   title: string;
@@ -103,34 +103,42 @@ const ProjectsList = () => {
   ];
 
   return (
-    <div className="container mx-auto px-6 py-20">
+    <div className="container relative z-10 mx-auto px-6 py-24 pb-32 md:pb-24">
       <div className="text-center mb-16">
-        <h1 className="text-4xl md:text-6xl font-bold text-white mb-6 animate-fade-in">
+        <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-cyan-200/25 bg-cyan-200/10 px-4 py-2 text-sm font-medium text-cyan-100 backdrop-blur-xl">
+          <Layers3 size={16} className="text-fuchsia-200" />
+          Project archive
+        </div>
+        <h1 className="holo-text text-4xl md:text-6xl font-black mb-6 animate-fade-in">
           {t('projectsTitle')}
         </h1>
-        <p className="text-xl text-white/70 max-w-2xl mx-auto animate-fade-in">
+        <p className="text-xl text-cyan-50/70 max-w-2xl mx-auto animate-fade-in">
           {t('projectsSubtitle')}
         </p>
       </div>
 
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
-        {projects.map((project) => (
+        {projects.map((project, index) => (
           <Card
             key={project.github}
-            className="bg-white/[0.06] backdrop-blur-md border-white/15 text-white hover:bg-white/10 hover:border-white/35 transition-all duration-300 hover:scale-[1.02] overflow-hidden"
+            className="cyber-card group rounded-3xl"
           >
             <div className="aspect-video overflow-hidden">
               <img
                 src={project.image}
                 alt={project.title}
-                className="w-full h-full object-cover transition-transform duration-300 hover:scale-110"
+                className="w-full h-full object-cover saturate-125 contrast-110 transition-transform duration-500 group-hover:scale-110"
               />
+              <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-cyan-300 via-fuchsia-300 to-amber-200" />
+              <div className="absolute right-4 top-4 rounded-full border border-cyan-100/30 bg-[#03020a]/70 px-3 py-1 text-xs font-bold text-cyan-100 backdrop-blur-md">
+                #{String(index + 1).padStart(2, '0')}
+              </div>
             </div>
             <CardHeader>
-              <CardTitle className="text-white">
+              <CardTitle className="text-white group-hover:text-cyan-100 transition-colors">
                 {t('language') === 'pt' ? project.titlePt : project.title}
               </CardTitle>
-              <CardDescription className="text-white/60">
+              <CardDescription className="text-cyan-50/60">
                 {t('language') === 'pt' ? project.descriptionPt : project.description}
               </CardDescription>
             </CardHeader>
@@ -139,7 +147,7 @@ const ProjectsList = () => {
                 {project.tech.map((tech) => (
                   <span
                     key={tech}
-                    className="px-2 py-1 bg-white/[0.06] border border-white/15 rounded-full text-sm text-white/80 hover:bg-white/15 hover:text-white transition-colors duration-300"
+                    className="px-2 py-1 bg-cyan-200/10 border border-cyan-100/20 rounded-full text-sm text-cyan-50/80 hover:bg-fuchsia-300/15 hover:border-fuchsia-100/40 hover:text-white transition-colors duration-300"
                   >
                     {tech}
                   </span>
@@ -149,7 +157,7 @@ const ProjectsList = () => {
                 <Button
                   variant="outline"
                   size="sm"
-                  className="border-white/25 text-white hover:bg-white/10 hover:border-white/50 hover:text-white"
+                  className="border-cyan-100/30 bg-white/[0.04] text-white hover:bg-cyan-200/15 hover:border-cyan-100/60 hover:text-white"
                   asChild
                 >
                   <a href={project.github} target="_blank" rel="noopener noreferrer">
@@ -160,7 +168,7 @@ const ProjectsList = () => {
                 {project.demo && (
                   <Button
                     size="sm"
-                    className="bg-white/15 text-white hover:bg-white/25"
+                    className="bg-fuchsia-300/20 text-white hover:bg-fuchsia-300/30"
                     asChild
                   >
                     <a href={project.demo} target="_blank" rel="noopener noreferrer">

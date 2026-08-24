@@ -42,6 +42,10 @@ const translations: Translations = {
     pt: 'Sobre mim',
     en: 'About me',
   },
+  timeline: {
+    pt: 'Linha do tempo',
+    en: 'Timeline',
+  },
   projectsTitle: {
     pt: 'Meus Projetos',
     en: 'My Projects',
