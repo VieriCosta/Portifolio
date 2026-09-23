@@ -104,7 +104,7 @@ const ProjectsList = () => {
 
   return (
     <div className="container relative z-10 mx-auto px-6 py-24 pb-32 md:pb-24">
-      <div className="text-center mb-16">
+      <div data-reveal className="text-center mb-16">
         <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-cyan-200/25 bg-cyan-200/10 px-4 py-2 text-sm font-medium text-cyan-100 backdrop-blur-xl">
           <Layers3 size={16} className="text-fuchsia-200" />
           Project archive
@@ -121,15 +121,21 @@ const ProjectsList = () => {
         {projects.map((project, index) => (
           <Card
             key={project.github}
+            data-reveal
             className="cyber-card group rounded-3xl"
+            style={{ '--reveal-delay': `${(index % 3) * 85}ms` } as React.CSSProperties}
           >
-            <div className="aspect-video overflow-hidden">
+            <div className="project-preview relative aspect-video overflow-hidden">
               <img
                 src={project.image}
                 alt={project.title}
+                loading="lazy"
                 className="w-full h-full object-cover saturate-125 contrast-110 transition-transform duration-500 group-hover:scale-110"
               />
               <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-cyan-300 via-fuchsia-300 to-amber-200" />
+              <div className="absolute left-4 top-4 rounded-full border border-white/20 bg-[#03020a]/75 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-white/90 backdrop-blur-md">
+                src / project
+              </div>
               <div className="absolute right-4 top-4 rounded-full border border-cyan-100/30 bg-[#03020a]/70 px-3 py-1 text-xs font-bold text-cyan-100 backdrop-blur-md">
                 #{String(index + 1).padStart(2, '0')}
               </div>

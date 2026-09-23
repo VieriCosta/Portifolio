@@ -24,6 +24,11 @@ const Navigation = () => {
       window.cancelAnimationFrame(scrollAnimationRef.current);
     }
 
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      window.scrollTo(0, targetY);
+      return;
+    }
+
     const startY = window.scrollY;
     const distance = targetY - startY;
     const startTime = performance.now();

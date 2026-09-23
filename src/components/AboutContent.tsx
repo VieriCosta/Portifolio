@@ -166,7 +166,7 @@ const AboutContent = () => {
 
   return (
     <div className="container relative z-10 mx-auto px-6 py-24 pb-32 md:pb-24">
-      <div className="text-center mb-16">
+      <div data-reveal className="text-center mb-16">
         <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-fuchsia-200/25 bg-fuchsia-300/10 px-4 py-2 text-sm font-medium text-fuchsia-100 backdrop-blur-xl">
           <Orbit size={16} className="text-cyan-200" />
           Personal mainframe
@@ -182,9 +182,11 @@ const AboutContent = () => {
       {/* Stats Section */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-16 max-w-4xl mx-auto">
         {stats.map((stat, index) => (
-          <Card 
+            <Card
             key={index}
+            data-reveal
             className="cyber-card rounded-3xl text-center"
+            style={{ '--reveal-delay': `${(index % 4) * 90}ms` } as React.CSSProperties}
           >
             <CardContent className="p-6">
               <stat.icon size={32} className="mx-auto mb-4 text-cyan-100" />
@@ -197,14 +199,16 @@ const AboutContent = () => {
 
       {/* Skills Section */}
       <div className="mb-16">
-        <h2 className="text-3xl font-bold text-white text-center mb-12">
+        <h2 data-reveal className="text-3xl font-bold text-white text-center mb-12">
           {t('skillsTitle')}
         </h2>
         <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-8 max-w-7xl mx-auto">
           {skills.map((skill, index) => (
-            <Card 
-              key={index}
-              className="cyber-card rounded-3xl"
+            <Card
+            key={index}
+            data-reveal
+            className="cyber-card rounded-3xl"
+            style={{ '--reveal-delay': `${(index % 4) * 90}ms` } as React.CSSProperties}
             >
               <CardHeader className="text-center">
                 <skill.icon size={48} className="mx-auto mb-4 text-fuchsia-100" />
@@ -229,7 +233,7 @@ const AboutContent = () => {
 
       <div className="space-y-8 max-w-4xl mx-auto">
         {/* Personal Story Section */}
-        <Card className="cyber-card rounded-3xl">
+        <Card data-reveal className="cyber-card rounded-3xl">
           <CardHeader>
             <CardTitle className="text-2xl text-center text-white">
               {t('myStoryTitle')}
@@ -245,7 +249,7 @@ const AboutContent = () => {
         </Card>
 
         {/* Experience Section */}
-        <Card className="cyber-card rounded-3xl">
+        <Card data-reveal className="cyber-card rounded-3xl">
           <CardHeader>
             <CardTitle className="text-2xl text-center text-white">
               {t('myExperienceTitle')}

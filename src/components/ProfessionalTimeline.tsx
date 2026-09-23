@@ -74,7 +74,7 @@ const ProfessionalTimeline = () => {
 
   return (
     <div className="container relative z-10 mx-auto px-6 py-24 pb-32 md:pb-24">
-      <div className="mb-16 text-center">
+      <div data-reveal className="mb-16 text-center">
         <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-amber-200/25 bg-amber-200/10 px-4 py-2 text-sm font-medium text-amber-100 backdrop-blur-xl">
           <Radio size={16} className="text-cyan-200" />
           {timeline.badge}
@@ -93,7 +93,8 @@ const ProfessionalTimeline = () => {
           <div className="grid gap-6">
             {timeline.items.map((item, index) => (
               <article
-                key={item.title}
+                key={index}
+                data-reveal
                 className="cyber-card group grid gap-5 rounded-3xl p-6 md:grid-cols-[4rem_1fr] md:p-7"
               >
                 <div className="relative flex md:justify-center">

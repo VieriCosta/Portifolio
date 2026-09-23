@@ -12,6 +12,12 @@ const Hero = () => {
       return;
     }
 
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      section.scrollIntoView();
+      window.history.replaceState(null, '', `/#${sectionId}`);
+      return;
+    }
+
     const startY = window.scrollY;
     const targetY = section.getBoundingClientRect().top + window.scrollY;
     const distance = targetY - startY;
@@ -38,9 +44,9 @@ const Hero = () => {
     <section className="relative flex min-h-screen items-center justify-center overflow-hidden px-6 py-24">
       <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-12 lg:grid-cols-[0.95fr_1.05fr]">
         <div className="order-2 space-y-8 text-center lg:order-1 lg:text-left">
-          <div className="inline-flex items-center gap-2 rounded-full border border-cyan-200/30 bg-cyan-200/10 px-4 py-2 text-sm font-medium text-cyan-100 shadow-[0_0_24px_rgba(34,211,238,0.18)] backdrop-blur-xl">
+          <div className="hero-entrance inline-flex items-center gap-2 rounded-full border border-cyan-200/30 bg-cyan-200/10 px-4 py-2 text-sm font-medium text-cyan-100 shadow-[0_0_24px_rgba(34,211,238,0.18)] backdrop-blur-xl">
             <Sparkles size={16} className="text-fuchsia-200" />
-            Digital systems with neon precision
+            {language === 'pt' ? 'Código, produto e soluções reais' : 'Code, product and real solutions'}
           </div>
 
           <div className="space-y-3">
@@ -61,7 +67,7 @@ const Hero = () => {
           </p>
 
           <div className="flex flex-wrap justify-center gap-3 lg:justify-start">
-            {['React', 'Spring Boot', 'APIs', 'Automacoes'].map((skill) => (
+            {['React', 'Spring Boot', 'APIs', language === 'pt' ? 'Automações' : 'Automation'].map((skill) => (
               <span
                 key={skill}
                 className="rounded-full border border-fuchsia-200/25 bg-fuchsia-300/10 px-4 py-2 text-sm font-medium text-fuchsia-50 shadow-[0_0_20px_rgba(217,70,239,0.12)]"
@@ -91,7 +97,7 @@ const Hero = () => {
               className="group inline-flex items-center justify-center gap-2 rounded-full border border-amber-200/35 bg-amber-200/10 px-8 py-4 font-semibold text-amber-50 backdrop-blur-xl transition-all duration-300 hover:-translate-y-0.5 hover:border-amber-100/70 hover:bg-amber-200/20 hover:shadow-[0_0_30px_rgba(253,224,71,0.25)]"
             >
               <FileDown size={20} className="transition-transform duration-300 group-hover:translate-y-1" />
-              {language === 'pt' ? 'Curriculo' : 'Resume'}
+              {language === 'pt' ? 'Currículo' : 'Resume'}
             </a>
           </div>
 
@@ -115,9 +121,10 @@ const Hero = () => {
         </div>
 
         <div className="order-1 flex justify-center lg:order-2">
-          <div className="cyber-card group relative w-full max-w-sm rounded-[2rem] p-5">
-            <div className="absolute -right-8 top-8 rounded-full border border-amber-200/30 bg-amber-200/10 px-4 py-2 text-xs font-semibold uppercase tracking-[0.22em] text-amber-100 shadow-[0_0_30px_rgba(253,224,71,0.2)]">
-              online
+          <div className="cyber-card hero-portrait group relative w-full max-w-sm rounded-[2rem] p-5">
+            <div className="absolute -right-2 top-8 z-20 rounded-full border border-amber-200/30 bg-[#120f23]/90 px-4 py-2 text-xs font-semibold uppercase tracking-[0.22em] text-amber-100 shadow-[0_0_30px_rgba(253,224,71,0.2)] sm:-right-8">
+              <span className="status-dot mr-2 inline-block h-2 w-2 rounded-full bg-emerald-300" />
+              {language === 'pt' ? 'disponível' : 'available'}
             </div>
             <div className="absolute -left-5 bottom-20 rounded-full border border-cyan-200/30 bg-cyan-200/10 p-3 text-cyan-100 shadow-[0_0_30px_rgba(103,232,249,0.22)]">
               <Cpu size={24} />
@@ -137,13 +144,13 @@ const Hero = () => {
             </div>
             <div className="mt-5 grid grid-cols-3 gap-3 text-center">
               {[
-                ['50+', 'builds'],
-                ['24h', 'reply'],
-                ['1M+', 'code'],
-              ].map(([value, label]) => (
+                ['01', 'React'],
+                ['02', 'Java'],
+                ['03', 'APIs'],
+              ].map(([number, label]) => (
                 <div key={label} className="rounded-2xl border border-white/10 bg-white/[0.055] px-3 py-3">
-                  <div className="text-lg font-black text-white">{value}</div>
-                  <div className="text-xs uppercase tracking-[0.18em] text-cyan-100/55">{label}</div>
+                  <div className="text-xs font-semibold tracking-[0.2em] text-cyan-200/70">{number}</div>
+                  <div className="font-bold text-white">{label}</div>
                 </div>
               ))}
             </div>

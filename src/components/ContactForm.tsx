@@ -113,7 +113,7 @@ const ContactForm = () => {
 
   return (
     <div className="container relative z-10 mx-auto px-6 py-24 pb-32 md:pb-24">
-      <div className="text-center mb-16">
+      <div data-reveal className="text-center mb-16">
         <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-amber-200/25 bg-amber-200/10 px-4 py-2 text-sm font-medium text-amber-100 backdrop-blur-xl">
           <RadioTower size={16} className="text-cyan-200" />
           Open signal
@@ -127,7 +127,7 @@ const ContactForm = () => {
       </div>
 
       <div className="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
-        <div className="space-y-8">
+        <div data-reveal className="space-y-8">
           <Card className="cyber-card rounded-3xl">
             <CardHeader>
               <CardTitle className="text-white">{t('contactInfo')}</CardTitle>
@@ -164,7 +164,7 @@ const ContactForm = () => {
           </a>
         </div>
 
-        <Card className="cyber-card rounded-3xl">
+        <Card data-reveal className="cyber-card rounded-3xl" style={{ '--reveal-delay': '120ms' } as React.CSSProperties}>
           <CardHeader>
             <CardTitle className="text-white">{t('sendMessage')}</CardTitle>
           </CardHeader>
