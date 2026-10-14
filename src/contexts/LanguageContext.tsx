@@ -23,8 +23,8 @@ const translations: Translations = {
     en: 'Full Stack Developer',
   },
   description: {
-    pt: 'Transformo ideias em experiencias digitais incriveis. Especialista em criar solucoes web modernas e eficientes.',
-    en: 'I transform ideas into amazing digital experiences. Expert in creating modern and efficient web solutions.',
+    pt: 'Desenvolvo sistemas web, APIs e automações com React, Java/Spring Boot e integrações TOTVS. Atuo na Bit Soluções em parceria com o SEBRAE/PB.',
+    en: 'I build web systems, APIs and automations with React, Java/Spring Boot and TOTVS integrations. I work at Bit Soluções in partnership with SEBRAE/PB.',
   },
   contact: {
     pt: 'Entrar em Contato',

@@ -71,69 +71,6 @@ const AboutContent = () => {
     ],
   };
 
-  const experienceContent = {
-    pt: [
-      <>
-        Minha experiência combina <Highlight>desenvolvimento de software, integração de sistemas,
-        automação de processos e análise de dados</Highlight>, atuando tanto em projetos
-        independentes quanto em ambientes corporativos.
-      </>,
-      <>
-        Tenho experiência no desenvolvimento de <Highlight>sistemas web, APIs REST, interfaces
-        responsivas, dashboards e aplicações completas</Highlight>, trabalhando com tecnologias como
-        <Highlight> Java, Spring Boot, Node.js, JavaScript, TypeScript, React, React Native, SQL,
-        NoSQL e Docker</Highlight>.
-      </>,
-      <>
-        Atualmente, na <Highlight>Bit Soluções em parceria com o SEBRAE/PB</Highlight>, atuo
-        diretamente na evolução e sustentação de sistemas corporativos, trabalhando com
-        <Highlight> TOTVS Fluig, TOTVS RM, workflows, datasets, integrações REST/SOAP, bancos de
-        dados e automações</Highlight>. Parte importante do meu trabalho envolve investigar
-        problemas, entender regras de negócio e implementar soluções em sistemas utilizados
-        diariamente pela organização.
-      </>,
-      <>
-        Também possuo experiência com <Highlight>Git/GitHub, APIs de terceiros, autenticação,
-        segurança de aplicações, ambientes de homologação e produção</Highlight>, além da
-        manutenção e evolução de sistemas já existentes.
-      </>,
-      <>
-        Meu foco é construir soluções <Highlight>bem estruturadas, confiáveis e fáceis de
-        manter</Highlight>, sempre buscando compreender o problema antes de escolher a tecnologia.
-      </>,
-    ],
-    en: [
-      <>
-        My experience combines <Highlight>software development, systems integration, process
-        automation and data analysis</Highlight>, working both on independent projects and in
-        corporate environments.
-      </>,
-      <>
-        I have experience developing <Highlight>web systems, REST APIs, responsive interfaces,
-        dashboards and complete applications</Highlight>, working with technologies such as
-        <Highlight> Java, Spring Boot, Node.js, JavaScript, TypeScript, React, React Native, SQL,
-        NoSQL and Docker</Highlight>.
-      </>,
-      <>
-        Today, at <Highlight>Bit Soluções in partnership with SEBRAE/PB</Highlight>, I work directly
-        on the evolution and maintenance of corporate systems, using <Highlight>TOTVS Fluig, TOTVS
-        RM, workflows, datasets, REST/SOAP integrations, databases and automations</Highlight>. An
-        important part of my work is investigating issues, understanding business rules and
-        implementing solutions in systems used daily by the organization.
-      </>,
-      <>
-        I also have experience with <Highlight>Git/GitHub, third-party APIs, authentication,
-        application security, staging and production environments</Highlight>, as well as maintaining
-        and evolving existing systems.
-      </>,
-      <>
-        My focus is building <Highlight>well-structured, reliable and easy-to-maintain
-        solutions</Highlight>, always seeking to understand the problem before choosing the
-        technology.
-      </>,
-    ],
-  };
-
   const skills = [
     {
       icon: Code,
@@ -157,12 +94,7 @@ const AboutContent = () => {
     }
   ];
 
-  const stats = [
-    { icon: Trophy, number: '50+', labelKey: 'projectsCompleted' },
-    { icon: Users, number: '30+', labelKey: 'happyClients' },
-    { icon: Heart, number: '5+', labelKey: 'yearsExperience' },
-    { icon: Code, number: '1M+', labelKey: 'linesOfCode' }
-  ];
+
 
   return (
     <div className="container relative z-10 mx-auto px-6 py-24 pb-32 md:pb-24">
@@ -177,24 +109,6 @@ const AboutContent = () => {
         <p className="text-xl text-cyan-50/70 max-w-3xl mx-auto animate-fade-in leading-relaxed">
           {t('aboutDescription')}
         </p>
-      </div>
-
-      {/* Stats Section */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-16 max-w-4xl mx-auto">
-        {stats.map((stat, index) => (
-            <Card
-            key={index}
-            data-reveal
-            className="cyber-card rounded-3xl text-center"
-            style={{ '--reveal-delay': `${(index % 4) * 90}ms` } as React.CSSProperties}
-          >
-            <CardContent className="p-6">
-              <stat.icon size={32} className="mx-auto mb-4 text-cyan-100" />
-              <div className="text-3xl font-black holo-text mb-2">{stat.number}</div>
-              <div className="text-cyan-50/60 text-sm">{t(stat.labelKey)}</div>
-            </CardContent>
-          </Card>
-        ))}
       </div>
 
       {/* Skills Section */}
@@ -248,21 +162,7 @@ const AboutContent = () => {
           </CardContent>
         </Card>
 
-        {/* Experience Section */}
-        <Card data-reveal className="cyber-card rounded-3xl">
-          <CardHeader>
-            <CardTitle className="text-2xl text-center text-white">
-              {t('myExperienceTitle')}
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="p-8">
-            <div className="space-y-6 text-cyan-50/75 leading-relaxed">
-              {experienceContent[language].map((paragraph, index) => (
-                <p key={index}>{paragraph}</p>
-              ))}
-            </div>
-          </CardContent>
-        </Card>
+
       </div>
     </div>
   );
