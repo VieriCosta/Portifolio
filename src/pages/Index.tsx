@@ -20,14 +20,14 @@ const Index = () => {
         <section id="home">
           <Hero />
         </section>
-        <section id="projects" className="scroll-mt-16">
-          <ProjectsList />
-        </section>
         <section id="about" className="scroll-mt-16">
           <AboutContent />
         </section>
         <section id="timeline" className="scroll-mt-16">
           <ProfessionalTimeline />
+        </section>
+        <section id="projects" className="scroll-mt-16">
+          <ProjectsList />
         </section>
         <section id="contact" className="scroll-mt-16">
           <ContactForm />
