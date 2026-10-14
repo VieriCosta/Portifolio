@@ -165,7 +165,7 @@ const ProjectsList = () => {
                   </span>
                 ))}
               </div>
-              <div className="flex gap-3">
+              <div className="flex flex-wrap gap-3">
                 <Button
                   variant="outline"
                   size="sm"
@@ -177,6 +177,7 @@ const ProjectsList = () => {
                     {t('viewCode')}
                   </a>
                 </Button>
+                {cases[project.title] && <a className="inline-flex items-center gap-2 text-sm text-cyan-100 underline underline-offset-4" href={project.github.replace(/\.git$/, '') + '#readme'} target="_blank" rel="noopener noreferrer">{language === 'pt' ? 'Documentação técnica' : 'Technical documentation'}<ExternalLink size={14} aria-hidden="true" /></a>}
                 {project.demo && (
                   <Button
                     size="sm"

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { sendContact } from '../lib/contact';
 import { useLanguage } from '../contexts/LanguageContext';
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
 import { Button } from './ui/button';
@@ -64,35 +65,12 @@ const ContactForm = () => {
       return;
     }
 
-    const controller = new AbortController();
-    const timeout = window.setTimeout(() => controller.abort(), 15000);
     try {
-      const response = await fetch(contactEndpoint, {
-        method: 'POST',
-        signal: controller.signal,
-        headers: {
-          Accept: 'application/json',
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          name: formData.name,
-          email: formData.email,
-          subject: formData.subject,
-          message: formData.message,
-          _replyto: formData.email,
-        }),
-      });
-
-      if (!response.ok) {
-        throw new Error('Failed to send message');
-      }
-
+      await sendContact(contactEndpoint, formData);
       setFormData({ name: '', email: '', subject: '', message: '' });
       setStatus('success');
     } catch {
       setStatus('error');
-    } finally {
-      window.clearTimeout(timeout);
     }
   };
 

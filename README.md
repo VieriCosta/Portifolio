@@ -23,10 +23,13 @@ npm run preview
 ## Validação
 
 ```sh
+npm test
 npm run lint
 npx tsc --noEmit -p tsconfig.app.json
 npm run build
 ```
+
+`npm test` verifica o transporte do formulário com respostas simuladas: envio JSON, erro HTTP, erro de rede e timeout. Não envia mensagens reais.
 
 O lint inclui avisos de Fast Refresh em componentes compartilhados do shadcn e no contexto de idioma. Eles não impedem o build.
 

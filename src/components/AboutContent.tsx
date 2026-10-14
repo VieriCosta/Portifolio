@@ -2,7 +2,7 @@
 import React from 'react';
 import { useLanguage } from '../contexts/LanguageContext';
 import { Card, CardContent, CardHeader, CardTitle } from './ui/card';
-import { Code, Database, Heart, Orbit, ServerCog, Target, Trophy, Users } from 'lucide-react';
+import { Code, Database, Orbit, ServerCog, Target } from 'lucide-react';
 
 const AboutContent = () => {
   const { t, language } = useLanguage();
