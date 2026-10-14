@@ -1,72 +1,68 @@
-# Meu Portfólio
+﻿# Vieri Costa — Portfólio
 
-Este é um projeto de portfólio pessoal desenvolvido com **React**, **TypeScript**, **Vite** e **Tailwind CSS**. Ele foi criado para apresentar meus trabalhos, habilidades e informações de contato de forma moderna e responsiva.
+Portfólio profissional em React, TypeScript, Vite e Tailwind CSS. Apresenta experiência em sistemas corporativos, projetos selecionados, currículo e canais de contato, em português e inglês.
 
----
+## Executar localmente
 
-## ✨ Funcionalidades
+Requer Node.js 20 ou superior e npm.
 
-- Página inicial com introdução
-- Seção sobre mim
-- Galeria ou lista de projetos
-- Contato com formulário ou link direto
-- Design responsivo
-- Temas claro/escuro
-
----
-
-## 🚀 Tecnologias usadas
-
-- [React](https://react.dev/)
-- [TypeScript](https://www.typescriptlang.org/)
-- [Vite](https://vitejs.dev/)
-- [Tailwind CSS](https://tailwindcss.com/)
-- [shadcn-ui](https://ui.shadcn.com/)
-
----
-
-## 📦 Instalação e uso local
-
-Para rodar este projeto localmente:
-
-1️⃣ Clone o repositório:
-
-```bash
-git clone <seu-repo-url>
-2️⃣ Entre na pasta do projeto:
-
-bash
-Copiar
-Editar
-cd nome-do-projeto
-3️⃣ Instale as dependências:
-
-bash
-Copiar
-Editar
-npm install
-4️⃣ Rode o servidor de desenvolvimento:
-
-bash
-Copiar
-Editar
+```sh
+git clone https://github.com/VieriCosta/Portifolio.git
+cd Portifolio
+npm ci
 npm run dev
+```
 
-⚙️ Scripts disponíveis
-npm run dev — inicia o servidor de desenvolvimento
+Abra `http://localhost:8080`. Para conferir a versão de produção:
 
-npm run build — cria uma build de produção
+```sh
+npm run build
+npm run preview
+```
 
-npm run preview — visualiza a build localmente
+## Validação
 
-💻 Personalização
-Para adaptar o portfólio ao seu estilo:
+```sh
+npm run lint
+npx tsc --noEmit -p tsconfig.app.json
+npm run build
+```
 
-Edite os componentes em src/components
+O lint inclui avisos de Fast Refresh em componentes compartilhados do shadcn e no contexto de idioma. Eles não impedem o build.
 
-Ajuste as rotas ou páginas em src/pages ou src/app
+## Configurar contato
 
-Altere estilos no Tailwind configurando tailwind.config.ts
+Copie `.env.example` para `.env.local` e informe um endpoint de formulário que aceite POST JSON e tenha CORS habilitado para o domínio do site:
 
-📜 Licença
-Este projeto é de uso pessoal. Sinta-se à vontade para se inspirar e adaptá-lo ao seu próprio portfólio.
+```env
+VITE_CONTACT_ENDPOINT=https://seu-endpoint-de-contato
+```
+
+O payload contém `name`, `email`, `subject`, `message` e `_replyto`. Uma resposta HTTP de sucesso confirma o envio. Falhas e timeout de 15 segundos preservam os campos e oferecem os contatos diretos. Sem endpoint, o formulário prepara um `mailto:` e informa que o visitante deve concluir o envio no aplicativo de e-mail. Nenhuma chave secreta deve ser colocada em variáveis `VITE_`, pois elas são públicas.
+
+## Conteúdo
+
+- `src/components/Hero.tsx`: apresentação, redes sociais e currículo.
+- `src/components/ProjectsList.tsx`: projetos e três cases baseados nos READMEs dos repositórios Financas, payment-approval-system e stock-control-api, consultados em 14/10/2026.
+- `src/components/AboutContent.tsx` e `ProfessionalTimeline.tsx`: habilidades e trajetória.
+- `src/contexts/LanguageContext.tsx`: traduções e preferência de idioma persistida localmente.
+- `public/Vieri_Costa_Curriculo.pdf`: currículo.
+- `index.html`, `public/og-image.png` e `public/favicon.svg`: metadados e identidade de compartilhamento.
+
+Os cases descrevem funcionalidades documentadas, sem atribuir métricas de resultado ou participação exclusiva. Para adicionar uma demonstração, preencha `demo` apenas com uma URL pública verificada. Capturas reais devem vir dos próprios sistemas, com dados de demonstração; as antigas fotos genéricas foram removidas.
+
+## Publicação
+
+Publique o diretório `dist` gerado por `npm run build`. O host deve redirecionar rotas desconhecidas para `index.html`, pois o projeto usa BrowserRouter. Configure o endpoint no ambiente de build e gere novamente o site após alterações nas variáveis.
+
+Quando o domínio definitivo estiver definido, configure `og:url`, canonical e URLs absolutas de `og:image` e `twitter:image` no `index.html`. A imagem local já está disponível em 1200 × 630 pixels.
+
+## Conferência manual
+
+- Desktop e celular (320, 375, 768 e 1440 pixels): sem rolagem horizontal, menu e idioma acessíveis.
+- Navegação por teclado: foco visível, links, botões e campos utilizáveis.
+- Idioma: revisar títulos, cases, contato e persistência após recarregar.
+- Contato: testar endpoint válido, indisponível e sem configuração; verificar sucesso, erro e preservação dos campos.
+- Currículo, links externos, navegação entre seções e preferência de movimento reduzido.
+
+O navegador de automação não estava disponível nesta sessão; a conferência visual permanece pendente.
