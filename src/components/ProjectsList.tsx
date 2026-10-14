@@ -180,6 +180,12 @@ const ProjectsList = () => {
                   </a>
                 </Button>
                 {cases[project.title] && <a className="inline-flex items-center gap-2 text-sm text-cyan-100 underline underline-offset-4" href={project.github.replace(/\.git$/, '') + '#readme'} target="_blank" rel="noopener noreferrer">{language === 'pt' ? 'Documentação técnica' : 'Technical documentation'}<ExternalLink size={14} aria-hidden="true" /></a>}
+                {cases[project.title] && (
+                  <a className="inline-flex min-h-11 items-center gap-2 text-sm text-cyan-100 underline underline-offset-4" href={project.github.replace(/\.git$/, '') + '#readme'} target="_blank" rel="noopener noreferrer">
+                    {language === 'pt' ? 'Documentação técnica' : 'Technical documentation'}
+                    <ExternalLink size={14} aria-hidden="true" />
+                  </a>
+                )}
                 {project.demo && (
                   <Button
                     size="sm"

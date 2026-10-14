@@ -69,3 +69,13 @@ Quando o domínio definitivo estiver definido, configure `og:url`, canonical e U
 - Currículo, links externos, navegação entre seções e preferência de movimento reduzido.
 
 O navegador de automação não estava disponível nesta sessão; a conferência visual permanece pendente.
+
+## Melhorias da revisão seguinte
+
+- Projetos e menu reorganizados para apresentar as entregas após a introdução.
+- Demo de Finanças: https://financas-frontend-zeta.vercel.app — endereço cadastrado no próprio repositório, com resposta HTTP 200 e título da aplicação verificados em 14/10/2026. Login, API e fluxos autenticados não foram testados.
+- Bloco de experiência corporativa em `src/components/CorporateExperience.tsx`, baseado na trajetória já informada no site, sem resultados quantitativos ou detalhes internos.
+- Ajustes para celular: apresentação antes da foto, retrato menor, botões com quebra de linha, campos de pelo menos 16px e menu respeitando a área segura inferior.
+- WhatsApp aproveita nome, assunto e mensagem preenchidos no formulário. Em falha HTTP, o visitante também pode preparar o mesmo conteúdo por e-mail.
+
+Pendências que dependem de acesso ou configuração externa: capturas reais com dados de demonstração, revisão visual em navegador e endpoint de envio vinculado à conta do proprietário. Não foi criado serviço externo nem enviado e-mail de teste. Nenhuma publicação foi realizada.

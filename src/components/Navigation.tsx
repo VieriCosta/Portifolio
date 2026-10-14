@@ -13,7 +13,7 @@ const navItems = [
   ];
 
 const Navigation = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const location = useLocation();
   const navigate = useNavigate();
   const [activeSection, setActiveSection] = useState('home');
@@ -111,7 +111,7 @@ const Navigation = () => {
   };
 
   return (
-    <nav aria-label={t('home')} className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] left-1/2 z-50 -translate-x-1/2 md:left-6 md:top-1/2 md:bottom-auto md:-translate-x-0 md:-translate-y-1/2">
+    <nav aria-label={language === 'pt' ? 'Navegação principal' : 'Main navigation'} className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] left-1/2 z-50 -translate-x-1/2 md:left-6 md:top-1/2 md:bottom-auto md:-translate-x-0 md:-translate-y-1/2">
       <div className="flex gap-2 rounded-full border border-cyan-200/20 bg-[#050412]/70 p-2 shadow-[0_0_35px_rgba(34,211,238,0.18)] backdrop-blur-xl md:flex-col">
         {navItems.map(({ path, icon: Icon, key, sectionId }) => (
           <Link
