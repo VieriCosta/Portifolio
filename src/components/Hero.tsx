@@ -133,6 +133,9 @@ const Hero = () => {
             <img
               src="/fotoperfil.jpeg"
               alt="Vieri Costa"
+              width={304}
+              height={304}
+              fetchPriority="high"
                 className="h-full w-full object-cover grayscale-[8%] saturate-125 transition-transform duration-500 group-hover:scale-105"
             />
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#03020a]/92 to-transparent p-5 pt-20">

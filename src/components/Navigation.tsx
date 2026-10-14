@@ -4,6 +4,14 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useLanguage } from '../contexts/LanguageContext';
 import { BriefcaseBusiness, Home, FolderOpen, Contact, User } from 'lucide-react';
 
+const navItems = [
+    { path: '/', icon: Home, key: 'home', sectionId: 'home' },
+    { path: '/', icon: User, key: 'about', sectionId: 'about' },
+    { path: '/', icon: BriefcaseBusiness, key: 'timeline', sectionId: 'timeline' },
+    { path: '/', icon: FolderOpen, key: 'projects', sectionId: 'projects' },
+    { path: '/', icon: Contact, key: 'contact', sectionId: 'contact' }
+  ];
+
 const Navigation = () => {
   const { t } = useLanguage();
   const location = useLocation();
@@ -11,13 +19,6 @@ const Navigation = () => {
   const [activeSection, setActiveSection] = useState('home');
   const scrollAnimationRef = useRef<number>();
 
-  const navItems = [
-    { path: '/', icon: Home, key: 'home', sectionId: 'home' },
-    { path: '/', icon: User, key: 'about', sectionId: 'about' },
-    { path: '/', icon: BriefcaseBusiness, key: 'timeline', sectionId: 'timeline' },
-    { path: '/', icon: FolderOpen, key: 'projects', sectionId: 'projects' },
-    { path: '/', icon: Contact, key: 'contact', sectionId: 'contact' }
-  ];
 
   const smoothScrollTo = (targetY: number, duration = 650) => {
     if (scrollAnimationRef.current) {
@@ -115,7 +116,7 @@ const Navigation = () => {
         {navItems.map(({ path, icon: Icon, key, sectionId }) => (
           <Link
             key={sectionId}
-            to={path}
+            to={`/#${sectionId}`}
             onClick={(event) => {
               event.preventDefault();
               scrollToSection(sectionId);
@@ -126,6 +127,7 @@ const Navigation = () => {
                 : 'bg-white/[0.06] text-cyan-50/70 border-white/10 hover:bg-fuchsia-300/15 hover:text-white hover:border-fuchsia-200/50 hover:shadow-[0_0_20px_rgba(240,171,252,0.2)]'
             }`}
             aria-label={t(key)}
+            aria-current={activeSection === sectionId ? 'location' : undefined}
             title={t(key)}
           >
             <Icon size={20} />
