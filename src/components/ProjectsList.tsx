@@ -1,4 +1,5 @@
 import React from 'react';
+import CorporateExperience from './CorporateExperience';
 import { useLanguage } from '../contexts/LanguageContext';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
 import { Button } from './ui/button';
@@ -128,7 +129,7 @@ const ProjectsList = () => {
           <Card
             key={project.github}
             data-reveal
-            className="cyber-card group rounded-3xl"
+            className="cyber-card group flex min-w-0 flex-col rounded-3xl"
             style={{ '--reveal-delay': `${(index % 3) * 85}ms` } as React.CSSProperties}
           >
             <div className="border-b border-cyan-100/15 bg-gradient-to-br from-cyan-300/10 to-fuchsia-300/10 p-6">
@@ -145,7 +146,7 @@ const ProjectsList = () => {
                 {language === 'pt' ? project.descriptionPt : project.description}
               </CardDescription>
             </CardHeader>
-            <CardContent>
+            <CardContent className="flex flex-1 flex-col">
               {cases[project.title] && (
                 <dl className="mb-6 space-y-4 text-sm leading-relaxed text-cyan-50/80">
                   {cases[project.title][language].map((detail, i) => (
@@ -166,7 +167,7 @@ const ProjectsList = () => {
                   </span>
                 ))}
               </div>
-              <div className="flex flex-wrap gap-3">
+              <div className="mt-auto flex flex-wrap gap-3">
                 <Button
                   variant="outline"
                   size="sm"
@@ -196,6 +197,7 @@ const ProjectsList = () => {
           </Card>
         ))}
       </div>
+      <CorporateExperience />
     </div>
   );
 };
