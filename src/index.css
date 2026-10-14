@@ -341,3 +341,8 @@
   :focus-visible { outline: 2px solid #67e8f9; outline-offset: 4px; }
   body { min-width: 320px; }
 }
+
+@media (max-width: 767px) {
+  #contact { padding-bottom: env(safe-area-inset-bottom); }
+  .glass-input { font-size: 16px; }
+}

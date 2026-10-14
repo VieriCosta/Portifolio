@@ -43,7 +43,7 @@ const Hero = () => {
   return (
     <section className="relative flex min-h-screen items-center justify-center overflow-hidden px-6 py-24">
       <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-12 lg:grid-cols-[0.95fr_1.05fr]">
-        <div className="order-2 space-y-8 text-center lg:order-1 lg:text-left">
+        <div className="order-1 min-w-0 space-y-8 text-center lg:text-left">
           <div className="hero-entrance inline-flex items-center gap-2 rounded-full border border-cyan-200/30 bg-cyan-200/10 px-4 py-2 text-sm font-medium text-cyan-100 shadow-[0_0_24px_rgba(34,211,238,0.18)] backdrop-blur-xl">
             <Sparkles size={16} className="text-fuchsia-200" />
             {language === 'pt' ? 'Código, produto e soluções reais' : 'Code, product and real solutions'}
@@ -77,8 +77,8 @@ const Hero = () => {
             ))}
           </div>
 
-          <div className="flex flex-col items-center gap-4 pt-2 sm:flex-row lg:justify-start animate-fade-in delay-1000">
-            <button type="button" onClick={() => scrollToSection('contact')} className="neon-button px-8 py-4">
+          <div className="flex flex-col items-center w-full gap-4 pt-2 sm:flex-row sm:flex-wrap lg:justify-start animate-fade-in delay-1000">
+            <button type="button" onClick={() => scrollToSection('contact')} className="neon-button w-full px-8 py-4 sm:w-auto">
               <Mail size={20} />
               {t('contact')}
             </button>
@@ -120,13 +120,13 @@ const Hero = () => {
           </div>
         </div>
 
-        <div className="order-1 flex justify-center lg:order-2">
-          <div className="cyber-card hero-portrait group relative w-full max-w-sm rounded-[2rem] p-5">
-            <div className="absolute -right-2 top-8 z-20 rounded-full border border-amber-200/30 bg-[#120f23]/90 px-4 py-2 text-xs font-semibold uppercase tracking-[0.22em] text-amber-100 shadow-[0_0_30px_rgba(253,224,71,0.2)] sm:-right-8">
+        <div className="order-2 flex min-w-0 justify-center">
+          <div className="cyber-card hero-portrait group relative w-full max-w-[17rem] rounded-[2rem] sm:max-w-sm p-5">
+            <div className="absolute right-0 top-8 z-20 rounded-full border border-amber-200/30 bg-[#120f23]/90 px-4 py-2 text-xs font-semibold uppercase tracking-[0.22em] text-amber-100 shadow-[0_0_30px_rgba(253,224,71,0.2)] sm:-right-8">
               <span className="status-dot mr-2 inline-block h-2 w-2 rounded-full bg-emerald-300" />
               {language === 'pt' ? 'disponível' : 'available'}
             </div>
-            <div className="absolute -left-5 bottom-20 rounded-full border border-cyan-200/30 bg-cyan-200/10 p-3 text-cyan-100 shadow-[0_0_30px_rgba(103,232,249,0.22)]">
+            <div className="absolute left-0 bottom-20 rounded-full border border-cyan-200/30 bg-cyan-200/10 p-3 text-cyan-100 shadow-[0_0_30px_rgba(103,232,249,0.22)]">
               <Cpu size={24} />
             </div>
             <div className="relative mx-auto aspect-square max-w-[19rem] overflow-hidden rounded-[1.5rem] border border-cyan-200/35 bg-cyan-200/10 shadow-[0_0_55px_rgba(34,211,238,0.22)]">

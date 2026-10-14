@@ -36,6 +36,7 @@ const ContactForm = () => {
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    setStatus('idle');
     setFormData({
       ...formData,
       [e.target.name]: e.target.value,
@@ -44,7 +45,7 @@ const ContactForm = () => {
 
   const openEmailFallback = () => {
     const body = [
-      `Nome: ${formData.name}`,
+      `${language === 'pt' ? 'Nome' : 'Name'}: ${formData.name}`,
       `E-mail: ${formData.email}`,
       '',
       formData.message,
@@ -93,9 +94,10 @@ const ContactForm = () => {
   ];
   const whatsappMessage =
     language === 'pt'
-      ? 'Olá Vieri, vim pelo seu portfolio e gostaria de conversar sobre um projeto.'
+      ? 'Olá Vieri, vim pelo seu portfólio e gostaria de conversar sobre um projeto.'
       : 'Hello Vieri, I came from your portfolio and would like to talk about a project.';
-  const whatsappUrl = `https://wa.me/5583996508769?text=${encodeURIComponent(whatsappMessage)}`;
+  const whatsappBody = [whatsappMessage, formData.name.trim(), formData.subject.trim(), formData.message.trim()].filter(Boolean).join('\n\n');
+  const whatsappUrl = `https://wa.me/5583996508769?text=${encodeURIComponent(whatsappBody)}`;
 
   return (
     <div className="container relative z-10 mx-auto px-6 py-24 pb-32 md:pb-24">
@@ -120,11 +122,11 @@ const ContactForm = () => {
             </CardHeader>
             <CardContent className="space-y-6">
               {contactInfo.map((info, index) => (
-                <div key={index} className="flex items-center gap-4">
-                  <div className="p-3 bg-cyan-200/10 border border-cyan-100/25 rounded-full shadow-[0_0_18px_rgba(103,232,249,0.16)]">
+                <div key={index} className="flex min-w-0 items-center gap-4">
+                  <div className="shrink-0 p-3 bg-cyan-200/10 border border-cyan-100/25 rounded-full shadow-[0_0_18px_rgba(103,232,249,0.16)]">
                     <info.icon size={20} className="text-cyan-100" />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <p className="text-cyan-50/55 text-sm">{info.label}</p>
                     {info.icon === Mail || info.icon === Phone ? (
                       <a className="break-all font-medium text-white underline underline-offset-4" href={info.icon === Mail ? 'mailto:viericostayt@gmail.com' : 'tel:+5583996508769'}>{info.value}</a>
@@ -221,7 +223,7 @@ const ContactForm = () => {
               <Button
                 type="submit"
                 disabled={status === 'loading'}
-                className="neon-button w-full py-6"
+                className="neon-button h-auto min-h-12 w-full whitespace-normal py-4"
               >
                 <Send size={16} />
                 {status === 'loading' ? feedback[language].loading : contactEndpoint ? t('sendButton') : feedback[language].emailButton}
@@ -232,7 +234,10 @@ const ContactForm = () => {
                 <p role="status" className="text-center text-sm text-green-200">{feedback[language].success}</p>
               )}
               {status === 'error' && (
-                <p role="alert" className="text-center text-sm text-white/70">{feedback[language].error}</p>
+                <div className="space-y-3">
+                  <p role="alert" className="text-center text-sm text-white/70">{feedback[language].error}</p>
+                  <button type="button" onClick={openEmailFallback} className="min-h-11 w-full rounded-lg border border-cyan-200/30 px-4 py-2 text-sm text-cyan-100">{feedback[language].emailButton}</button>
+                </div>
               )}
             </form>
           </CardContent>
