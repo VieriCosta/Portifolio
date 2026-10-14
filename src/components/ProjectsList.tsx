@@ -25,6 +25,7 @@ const ProjectsList = () => {
       descriptionPt: 'Aplicação focada em organizar despesas, receitas e rotinas financeiras.',
       tech: ['React', 'Node.js', 'Express', 'Prisma', 'PostgreSQL'],
       github: 'https://github.com/VieriCosta/Financas.git',
+      demo: 'https://financas-frontend-zeta.vercel.app',
     },
     {
       title: 'Enrollment Backend',

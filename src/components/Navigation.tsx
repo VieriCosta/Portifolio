@@ -6,9 +6,9 @@ import { BriefcaseBusiness, Home, FolderOpen, Contact, User } from 'lucide-react
 
 const navItems = [
     { path: '/', icon: Home, key: 'home', sectionId: 'home' },
+    { path: '/', icon: FolderOpen, key: 'projects', sectionId: 'projects' },
     { path: '/', icon: User, key: 'about', sectionId: 'about' },
     { path: '/', icon: BriefcaseBusiness, key: 'timeline', sectionId: 'timeline' },
-    { path: '/', icon: FolderOpen, key: 'projects', sectionId: 'projects' },
     { path: '/', icon: Contact, key: 'contact', sectionId: 'contact' }
   ];
 
