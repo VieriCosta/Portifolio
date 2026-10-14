@@ -7,19 +7,19 @@ const ProfessionalTimeline = () => {
 
   const content = {
     pt: {
-      badge: 'Trajetoria profissional',
+      badge: 'Trajetória profissional',
       title: 'Linha do Tempo',
       subtitle: 'Uma visao rapida da minha evolucao entre formacao, dados, desenvolvimento e sistemas corporativos.',
       items: [
         {
-          period: 'Formacao',
-          title: 'Sistemas de Informacao - Unifacisa',
+          period: 'Formação',
+          title: 'Sistemas de Informação - Unifacisa',
           description: 'Base academica em desenvolvimento de software, banco de dados, engenharia de sistemas e resolucao de problemas.',
           icon: GraduationCap,
         },
         {
-          period: 'Inicio profissional',
-          title: 'Analise de Dados - Cartorio do Unico Oficio de Pocinhos',
+          period: 'Início profissional',
+          title: 'Análise de Dados - Cartório do Único Ofício de Pocinhos',
           description: 'Organizacao de informacoes, melhoria de processos e contato direto com rotinas orientadas por dados.',
           icon: LineChart,
         },
@@ -50,7 +50,7 @@ const ProfessionalTimeline = () => {
         },
         {
           period: 'Professional start',
-          title: 'Data Analysis - Cartorio do Unico Oficio de Pocinhos',
+          title: 'Data Analysis - Cartório do Único Ofício de Pocinhos',
           description: 'Information organization, process improvement and direct contact with data-driven routines.',
           icon: LineChart,
         },
@@ -79,9 +79,9 @@ const ProfessionalTimeline = () => {
           <Radio size={16} className="text-cyan-200" />
           {timeline.badge}
         </div>
-        <h1 className="holo-text mb-6 text-4xl font-black md:text-6xl">
+        <h2 className="holo-text mb-6 text-4xl font-black md:text-6xl">
           {timeline.title}
-        </h1>
+        </h2>
         <p className="mx-auto max-w-3xl text-xl leading-relaxed text-cyan-50/70">
           {timeline.subtitle}
         </p>

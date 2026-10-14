@@ -84,12 +84,12 @@ const AboutContent = () => {
     },
     {
       icon: Database,
-      name: 'Dados & Integracoes',
+      name: language === 'pt' ? 'Dados e integrações' : 'Data and integrations',
       items: ['PostgreSQL', 'MySQL', 'MongoDB', 'SQL', 'Supabase', 'TOTVS RM', 'Clicksign'],
     },
     {
       icon: Target,
-      name: 'Ferramentas & DevOps',
+      name: language === 'pt' ? 'Ferramentas e DevOps' : 'Tools and DevOps',
       items: ['Git', 'GitHub', 'Docker', 'AWS', 'Nginx', 'TOTVS Fluig', 'Postman'],
     }
   ];
@@ -101,11 +101,11 @@ const AboutContent = () => {
       <div data-reveal className="text-center mb-16">
         <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-fuchsia-200/25 bg-fuchsia-300/10 px-4 py-2 text-sm font-medium text-fuchsia-100 backdrop-blur-xl">
           <Orbit size={16} className="text-cyan-200" />
-          Personal mainframe
+          {language === 'pt' ? 'Sobre meu trabalho' : 'About my work'}
         </div>
-        <h1 className="holo-text text-4xl md:text-6xl font-black mb-6 animate-fade-in">
+        <h2 className="holo-text text-4xl md:text-6xl font-black mb-6 animate-fade-in">
           {t('aboutTitle')}
-        </h1>
+        </h2>
         <p className="text-xl text-cyan-50/70 max-w-3xl mx-auto animate-fade-in leading-relaxed">
           {t('aboutDescription')}
         </p>

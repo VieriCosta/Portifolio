@@ -20,7 +20,7 @@ const ContactForm = () => {
   const feedback = {
     pt: {
       loading: 'Enviando mensagem...',
-      success: 'Mensagem enviada com sucesso! Vou responder assim que possivel.',
+      success: 'Mensagem enviada com sucesso! Vou responder assim que possível.',
       error: 'Não foi possível enviar. Tente novamente ou use o e-mail ou WhatsApp abaixo.',
       email: 'Solicitamos a abertura do seu aplicativo de e-mail. Conclua o envio nele; se não abrir, use os contatos abaixo.',
       emailButton: 'Preparar e-mail',
@@ -115,7 +115,7 @@ const ContactForm = () => {
   ];
   const whatsappMessage =
     language === 'pt'
-      ? 'Ola Vieri, vim pelo seu portfolio e gostaria de conversar sobre um projeto.'
+      ? 'Olá Vieri, vim pelo seu portfolio e gostaria de conversar sobre um projeto.'
       : 'Hello Vieri, I came from your portfolio and would like to talk about a project.';
   const whatsappUrl = `https://wa.me/5583996508769?text=${encodeURIComponent(whatsappMessage)}`;
 
