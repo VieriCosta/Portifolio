@@ -15,18 +15,22 @@ const ContactForm = () => {
     subject: '',
     message: '',
   });
-  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
+  const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error' | 'email'>('idle');
 
   const feedback = {
     pt: {
       loading: 'Enviando mensagem...',
       success: 'Mensagem enviada com sucesso! Vou responder assim que possivel.',
-      error: 'Nao foi possivel enviar automaticamente. Seu app de email foi aberto como alternativa.',
+      error: 'Não foi possível enviar. Tente novamente ou use o e-mail ou WhatsApp abaixo.',
+      email: 'Solicitamos a abertura do seu aplicativo de e-mail. Conclua o envio nele; se não abrir, use os contatos abaixo.',
+      emailButton: 'Preparar e-mail',
     },
     en: {
       loading: 'Sending message...',
       success: 'Message sent successfully! I will reply as soon as possible.',
-      error: 'Automatic sending failed. Your email app was opened as an alternative.',
+      error: 'Could not send. Try again or use email or WhatsApp below.',
+      email: 'We requested your email app to open. Complete sending there; if it does not open, use the contacts below.',
+      emailButton: 'Prepare email',
     },
   };
 
@@ -56,13 +60,16 @@ const ContactForm = () => {
 
     if (!contactEndpoint) {
       openEmailFallback();
-      setStatus('error');
+      setStatus('email');
       return;
     }
 
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 15000);
     try {
       const response = await fetch(contactEndpoint, {
         method: 'POST',
+        signal: controller.signal,
         headers: {
           Accept: 'application/json',
           'Content-Type': 'application/json',
@@ -82,9 +89,10 @@ const ContactForm = () => {
 
       setFormData({ name: '', email: '', subject: '', message: '' });
       setStatus('success');
-    } catch (error) {
-      openEmailFallback();
+    } catch {
       setStatus('error');
+    } finally {
+      window.clearTimeout(timeout);
     }
   };
 
@@ -96,12 +104,12 @@ const ContactForm = () => {
     },
     {
       icon: Phone,
-      label: 'Telefone',
+      label: language === 'pt' ? 'Telefone' : 'Phone',
       value: '+55 (83) 99650-8769',
     },
     {
       icon: MapPin,
-      label: 'Localizacao',
+      label: language === 'pt' ? 'Localização' : 'Location',
       value: 'Pocinhos, PB - Brasil',
     },
   ];
@@ -116,11 +124,11 @@ const ContactForm = () => {
       <div data-reveal className="text-center mb-16">
         <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-amber-200/25 bg-amber-200/10 px-4 py-2 text-sm font-medium text-amber-100 backdrop-blur-xl">
           <RadioTower size={16} className="text-cyan-200" />
-          Open signal
+          {language === 'pt' ? 'Vamos conversar' : 'Let’s talk'}
         </div>
-        <h1 className="holo-text text-4xl md:text-6xl font-black mb-6 animate-fade-in">
+        <h2 className="holo-text text-4xl md:text-6xl font-black mb-6 animate-fade-in">
           {t('contactTitle')}
-        </h1>
+        </h2>
         <p className="text-xl text-cyan-50/70 max-w-2xl mx-auto animate-fade-in">
           {t('contactSubtitle')}
         </p>
@@ -140,7 +148,9 @@ const ContactForm = () => {
                   </div>
                   <div>
                     <p className="text-cyan-50/55 text-sm">{info.label}</p>
-                    <p className="text-white font-medium">{info.value}</p>
+                    {info.icon === Mail || info.icon === Phone ? (
+                      <a className="break-all font-medium text-white underline underline-offset-4" href={info.icon === Mail ? 'mailto:viericostayt@gmail.com' : 'tel:+5583996508769'}>{info.value}</a>
+                    ) : <p className="text-white font-medium">{info.value}</p>}
                   </div>
                 </div>
               ))}
@@ -169,13 +179,16 @@ const ContactForm = () => {
             <CardTitle className="text-white">{t('sendMessage')}</CardTitle>
           </CardHeader>
           <CardContent>
-            <form onSubmit={handleSubmit} className="space-y-6">
+            <form onSubmit={handleSubmit} className="space-y-6" aria-busy={status === 'loading'}>
+              {!contactEndpoint && <p className="text-sm leading-relaxed text-cyan-50/80">{language === 'pt' ? 'Preencha os campos para preparar uma mensagem no seu aplicativo de e-mail, ou fale diretamente pelo WhatsApp.' : 'Fill in the fields to prepare a message in your email app, or contact me directly on WhatsApp.'}</p>}
+              <fieldset disabled={status === 'loading'} className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
                   <Label htmlFor="name" className="text-white/80">{t('name')}</Label>
                   <Input
                     id="name"
                     name="name"
+                    autoComplete="name"
                     type="text"
                     value={formData.name}
                     onChange={handleChange}
@@ -189,6 +202,7 @@ const ContactForm = () => {
                   <Input
                     id="email"
                     name="email"
+                    autoComplete="email"
                     type="email"
                     value={formData.email}
                     onChange={handleChange}
@@ -232,13 +246,15 @@ const ContactForm = () => {
                 className="neon-button w-full py-6"
               >
                 <Send size={16} />
-                {status === 'loading' ? feedback[language].loading : t('sendButton')}
+                {status === 'loading' ? feedback[language].loading : contactEndpoint ? t('sendButton') : feedback[language].emailButton}
               </Button>
+              </fieldset>
+              {status === 'email' && <p role="status" className="text-sm text-cyan-100">{feedback[language].email}</p>}
               {status === 'success' && (
-                <p className="text-center text-sm text-green-200">{feedback[language].success}</p>
+                <p role="status" className="text-center text-sm text-green-200">{feedback[language].success}</p>
               )}
               {status === 'error' && (
-                <p className="text-center text-sm text-white/70">{feedback[language].error}</p>
+                <p role="alert" className="text-center text-sm text-white/70">{feedback[language].error}</p>
               )}
             </form>
           </CardContent>
