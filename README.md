@@ -56,7 +56,7 @@ Os cases descrevem funcionalidades documentadas, sem atribuir métricas de resul
 
 ## Publicação
 
-Publique o diretório `dist` gerado por `npm run build`. O host deve redirecionar rotas desconhecidas para `index.html`, pois o projeto usa BrowserRouter. Configure o endpoint no ambiente de build e gere novamente o site após alterações nas variáveis.
+Publique o diretório `dist` gerado por `npm run build`. O host deve redirecionar rotas desconhecidas para `index.html`, pois o projeto usa BrowserRouter. Na Vercel, `vercel.json` configura esse comportamento para permitir acesso direto a `/about`, `/projects` e `/contact`, conforme a [documentação de Vite na Vercel](https://vercel.com/docs/frameworks/frontend/vite#using-vite-to-make-spas). Configure o endpoint no ambiente de build e gere novamente o site após alterações nas variáveis.
 
 Quando o domínio definitivo estiver definido, configure `og:url`, canonical e URLs absolutas de `og:image` e `twitter:image` no `index.html`. A imagem local já está disponível em 1200 × 630 pixels.
 
