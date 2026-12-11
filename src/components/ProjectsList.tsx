@@ -112,14 +112,14 @@ const ProjectsList = () => {
   return (
     <div className="container relative z-10 mx-auto px-6 py-24 pb-32 md:pb-24">
       <div data-reveal className="text-center mb-16">
-        <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-cyan-200/25 bg-cyan-200/10 px-4 py-2 text-sm font-medium text-cyan-100 backdrop-blur-xl">
-          <Layers3 size={16} className="text-fuchsia-200" />
+        <div className="section-badge mb-5">
+          <Layers3 size={16} className="text-primary" />
           {language === 'pt' ? 'Projetos selecionados' : 'Selected projects'}
         </div>
-        <h2 className="holo-text text-4xl md:text-6xl font-black mb-6 animate-fade-in">
+        <h2 className="section-title text-4xl md:text-6xl font-black mb-6 animate-fade-in">
           {t('projectsTitle')}
         </h2>
-        <p className="text-xl text-cyan-50/70 max-w-2xl mx-auto animate-fade-in">
+        <p className="text-xl text-muted-foreground max-w-2xl mx-auto animate-fade-in">
           {t('projectsSubtitle')}
         </p>
       </div>
@@ -129,29 +129,29 @@ const ProjectsList = () => {
           <Card
             key={project.github}
             data-reveal
-            className="cyber-card group flex min-w-0 flex-col rounded-3xl"
+            className="portfolio-card group flex min-w-0 flex-col rounded-3xl"
             style={{ '--reveal-delay': `${(index % 3) * 85}ms` } as React.CSSProperties}
           >
-            <div className="border-b border-cyan-100/15 bg-gradient-to-br from-cyan-300/10 to-fuchsia-300/10 p-6">
-              <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-cyan-100">
+            <div className="border-b border-border bg-secondary/50 p-6">
+              <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-primary">
                 {cases[project.title] ? (language === 'pt' ? 'Em destaque' : 'Featured') : (language === 'pt' ? 'Mais projetos' : 'More projects')}
               </p>
-              <Layers3 size={32} className="text-cyan-200" aria-hidden="true" />
+              <Layers3 size={32} className="text-primary" aria-hidden="true" />
             </div>
             <CardHeader>
-              <CardTitle className="text-white group-hover:text-cyan-100 transition-colors">
+              <CardTitle className="text-foreground group-hover:text-primary transition-colors">
                 {language === 'pt' ? project.titlePt : project.title}
               </CardTitle>
-              <CardDescription className="text-cyan-50/60">
+              <CardDescription className="text-muted-foreground">
                 {language === 'pt' ? project.descriptionPt : project.description}
               </CardDescription>
             </CardHeader>
             <CardContent className="flex flex-1 flex-col">
               {cases[project.title] && (
-                <dl className="mb-6 space-y-4 text-sm leading-relaxed text-cyan-50/80">
+                <dl className="mb-6 space-y-4 text-sm leading-relaxed text-muted-foreground">
                   {cases[project.title][language].map((detail, i) => (
                     <div key={detail}>
-                      <dt className="mb-1 font-semibold text-white">{(language === 'pt' ? ['Problema', 'Implementação', 'Decisão técnica'] : ['Problem', 'Implementation', 'Technical decision'])[i]}</dt>
+                      <dt className="mb-1 font-semibold text-foreground">{(language === 'pt' ? ['Problema', 'Implementação', 'Decisão técnica'] : ['Problem', 'Implementation', 'Technical decision'])[i]}</dt>
                       <dd>{detail}</dd>
                     </div>
                   ))}
@@ -161,7 +161,7 @@ const ProjectsList = () => {
                 {project.tech.map((tech) => (
                   <span
                     key={tech}
-                    className="px-2 py-1 bg-cyan-200/10 border border-cyan-100/20 rounded-full text-sm text-cyan-50/80 hover:bg-fuchsia-300/15 hover:border-fuchsia-100/40 hover:text-white transition-colors duration-300"
+                    className="px-2 py-1 bg-secondary border border-border rounded-full text-sm text-muted-foreground hover:bg-secondary hover:border-primary/50 hover:text-foreground transition-colors duration-300"
                   >
                     {tech}
                   </span>
@@ -171,7 +171,7 @@ const ProjectsList = () => {
                 <Button
                   variant="outline"
                   size="sm"
-                  className="border-cyan-100/30 bg-white/[0.04] text-white hover:bg-cyan-200/15 hover:border-cyan-100/60 hover:text-white"
+                  className="border-border bg-secondary text-foreground hover:bg-secondary hover:border-primary/50 hover:text-foreground"
                   asChild
                 >
                   <a href={project.github} target="_blank" rel="noopener noreferrer">
@@ -179,9 +179,9 @@ const ProjectsList = () => {
                     {t('viewCode')}
                   </a>
                 </Button>
-                {cases[project.title] && <a className="inline-flex items-center gap-2 text-sm text-cyan-100 underline underline-offset-4" href={project.github.replace(/\.git$/, '') + '#readme'} target="_blank" rel="noopener noreferrer">{language === 'pt' ? 'Documentação técnica' : 'Technical documentation'}<ExternalLink size={14} aria-hidden="true" /></a>}
+                {cases[project.title] && <a className="inline-flex items-center gap-2 text-sm text-primary underline underline-offset-4" href={project.github.replace(/\.git$/, '') + '#readme'} target="_blank" rel="noopener noreferrer">{language === 'pt' ? 'Documentação técnica' : 'Technical documentation'}<ExternalLink size={14} aria-hidden="true" /></a>}
                 {cases[project.title] && (
-                  <a className="inline-flex min-h-11 items-center gap-2 text-sm text-cyan-100 underline underline-offset-4" href={project.github.replace(/\.git$/, '') + '#readme'} target="_blank" rel="noopener noreferrer">
+                  <a className="inline-flex min-h-11 items-center gap-2 text-sm text-primary underline underline-offset-4" href={project.github.replace(/\.git$/, '') + '#readme'} target="_blank" rel="noopener noreferrer">
                     {language === 'pt' ? 'Documentação técnica' : 'Technical documentation'}
                     <ExternalLink size={14} aria-hidden="true" />
                   </a>
@@ -189,7 +189,7 @@ const ProjectsList = () => {
                 {project.demo && (
                   <Button
                     size="sm"
-                    className="bg-fuchsia-300/20 text-white hover:bg-fuchsia-300/30"
+                    className="bg-primary text-primary-foreground hover:bg-primary/90"
                     asChild
                   >
                     <a href={project.demo} target="_blank" rel="noopener noreferrer">

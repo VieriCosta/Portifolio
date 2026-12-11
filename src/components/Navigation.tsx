@@ -112,7 +112,7 @@ const Navigation = () => {
 
   return (
     <nav aria-label={language === 'pt' ? 'Navegação principal' : 'Main navigation'} className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] left-1/2 z-50 -translate-x-1/2 md:left-6 md:top-1/2 md:bottom-auto md:-translate-x-0 md:-translate-y-1/2">
-      <div className="flex gap-2 rounded-full border border-cyan-200/20 bg-[#050412]/70 p-2 shadow-[0_0_35px_rgba(34,211,238,0.18)] backdrop-blur-xl md:flex-col">
+      <div className="flex gap-2 rounded-full border border-border bg-card/95 p-2 backdrop-blur-xl md:flex-col">
         {navItems.map(({ path, icon: Icon, key, sectionId }) => (
           <Link
             key={sectionId}
@@ -121,10 +121,10 @@ const Navigation = () => {
               event.preventDefault();
               scrollToSection(sectionId);
             }}
-            className={`group relative p-3 rounded-full border transition-all duration-300 hover:scale-110 ${
+            className={`group relative p-3 rounded-full border transition-all duration-300 hover:scale-105 ${
               activeSection === sectionId
-                ? 'bg-cyan-200 text-slate-950 border-cyan-100 shadow-[0_0_22px_rgba(103,232,249,0.48)]'
-                : 'bg-white/[0.06] text-cyan-50/70 border-white/10 hover:bg-fuchsia-300/15 hover:text-white hover:border-fuchsia-200/50 hover:shadow-[0_0_20px_rgba(240,171,252,0.2)]'
+                ? 'bg-primary text-primary-foreground border-primary'
+                : 'bg-card text-muted-foreground border-transparent hover:bg-secondary hover:text-primary hover:border-border'
             }`}
             aria-label={t(key)}
             aria-current={activeSection === sectionId ? 'location' : undefined}

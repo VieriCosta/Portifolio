@@ -123,65 +123,65 @@ const ProfessionalTimeline = () => {
   return (
     <div className="container relative z-10 mx-auto px-6 py-24 pb-32 md:pb-24">
       <div data-reveal className="mb-16 text-center">
-        <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-amber-200/25 bg-amber-200/10 px-4 py-2 text-sm font-medium text-amber-100 backdrop-blur-xl">
-          <Radio size={16} className="text-cyan-200" />
+        <div className="section-badge mb-5">
+          <Radio size={16} className="text-primary" />
           {timeline.badge}
         </div>
-        <h2 className="holo-text mb-6 text-4xl font-black md:text-6xl">
+        <h2 className="section-title mb-6 text-4xl font-black md:text-6xl">
           {timeline.title}
         </h2>
-        <p className="mx-auto max-w-3xl text-xl leading-relaxed text-cyan-50/70">
+        <p className="mx-auto max-w-3xl text-xl leading-relaxed text-muted-foreground">
           {timeline.subtitle}
         </p>
       </div>
 
       <div className="mx-auto max-w-5xl">
         <div className="relative">
-          <div className="absolute left-6 top-0 hidden h-full w-px bg-gradient-to-b from-cyan-300 via-fuchsia-300 to-amber-200 md:block" />
+          <div className="absolute left-6 top-0 hidden h-full w-px bg-border md:block" />
           <div className="grid gap-6">
             {timeline.items.map((item, index) => (
               <Dialog key={item.title}>
               <article
                 data-reveal
-                className="cyber-card group relative grid gap-5 rounded-3xl p-6 md:grid-cols-[4rem_1fr] md:p-7"
+                className="portfolio-card group relative grid gap-5 rounded-3xl p-6 md:grid-cols-[4rem_1fr] md:p-7"
               >
                 <div className="relative flex md:justify-center">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-full border border-cyan-100/35 bg-cyan-200/15 text-cyan-100 shadow-[0_0_28px_rgba(103,232,249,0.25)] transition-all duration-300 group-hover:border-fuchsia-100/50 group-hover:text-fuchsia-100">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-full border border-border bg-secondary text-primary transition-all duration-300 group-hover:border-primary/50 group-hover:text-foreground">
                     <item.icon size={24} />
                   </div>
                 </div>
                 <div>
                   <div className="mb-3 flex flex-wrap items-center gap-3">
-                    <span className="rounded-full border border-fuchsia-100/25 bg-fuchsia-300/10 px-3 py-1 text-xs font-bold uppercase tracking-[0.18em] text-fuchsia-100/80">
+                    <span className="rounded-full border border-border bg-secondary px-3 py-1 text-xs font-bold uppercase tracking-[0.18em] text-foreground">
                       {String(index + 1).padStart(2, '0')}
                     </span>
-                    <span className="text-sm font-semibold text-amber-100/80">{item.period}</span>
+                    <span className="text-sm font-semibold text-muted-foreground">{item.period}</span>
                   </div>
-                  <h3 className="mb-3 text-2xl font-bold text-white group-hover:text-cyan-100">
+                  <h3 className="mb-3 text-2xl font-bold text-foreground group-hover:text-primary">
                     {item.title}
                   </h3>
-                  <p className="leading-relaxed text-cyan-50/70">{item.description}</p>
-                  <span className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-cyan-100">{moreLabel} <span className="ml-2" aria-hidden="true">↗</span></span>
+                  <p className="leading-relaxed text-muted-foreground">{item.description}</p>
+                  <span className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-primary">{moreLabel} <span className="ml-2" aria-hidden="true">↗</span></span>
                   <DialogTrigger asChild>
-                    <button type="button" className="absolute inset-0 cursor-pointer rounded-3xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cyan-200" aria-label={`${moreLabel}: ${item.title}`} />
+                    <button type="button" className="absolute inset-0 cursor-pointer rounded-3xl focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring" aria-label={`${moreLabel}: ${item.title}`} />
                   </DialogTrigger>
                 </div>
               </article>
-              <DialogContent className="max-h-[85dvh] w-[calc(100%-2rem)] max-w-2xl overflow-y-auto rounded-3xl border-cyan-200/30 bg-[#090d1c] p-6 text-white shadow-[0_0_60px_rgba(34,211,238,0.15)] sm:p-8" closeLabel={language === 'pt' ? 'Fechar detalhes' : 'Close details'}>
+              <DialogContent className="max-h-[85dvh] w-[calc(100%-2rem)] max-w-2xl overflow-y-auto rounded-3xl border-border bg-card p-6 text-foreground sm:p-8" closeLabel={language === 'pt' ? 'Fechar detalhes' : 'Close details'}>
                 <DialogHeader className="pr-8 text-left">
-                  <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-amber-100">{item.period}</p>
-                  <DialogTitle className="text-2xl leading-snug text-cyan-100">{item.title}</DialogTitle>
-                  <DialogDescription className="pt-2 leading-relaxed text-cyan-50/70">{item.description}</DialogDescription>
+                  <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-muted-foreground">{item.period}</p>
+                  <DialogTitle className="text-2xl leading-snug text-foreground">{item.title}</DialogTitle>
+                  <DialogDescription className="pt-2 leading-relaxed text-muted-foreground">{item.description}</DialogDescription>
                 </DialogHeader>
                 <dl className="space-y-6 py-3">
                   {details[language][index].map(([title, description]) => (
                     <div key={title}>
-                      <dt className="mb-2 font-semibold text-fuchsia-100">{title}</dt>
-                      <dd className="text-sm leading-relaxed text-cyan-50/80">{description}</dd>
+                      <dt className="mb-2 font-semibold text-foreground">{title}</dt>
+                      <dd className="text-sm leading-relaxed text-muted-foreground">{description}</dd>
                     </div>
                   ))}
                 </dl>
-                <DialogClose className="min-h-11 rounded-full border border-cyan-200/30 px-5 py-2 text-sm font-semibold text-cyan-100 transition-colors hover:bg-cyan-200/10">{language === 'pt' ? 'Voltar à linha do tempo' : 'Back to timeline'}</DialogClose>
+                <DialogClose className="min-h-11 rounded-full border border-border px-5 py-2 text-sm font-semibold text-primary transition-colors hover:bg-secondary">{language === 'pt' ? 'Voltar à linha do tempo' : 'Back to timeline'}</DialogClose>
               </DialogContent>
               </Dialog>
             ))}

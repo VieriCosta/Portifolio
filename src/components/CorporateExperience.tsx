@@ -22,20 +22,20 @@ const CorporateExperience = () => {
   };
 
   return (
-    <article data-reveal className="cyber-card mx-auto mt-12 max-w-7xl rounded-3xl p-6 md:p-8">
-      <p className="mb-3 flex items-center gap-2 text-sm font-medium text-cyan-100">
+    <article data-reveal className="portfolio-card mx-auto mt-12 max-w-7xl rounded-3xl p-6 md:p-8">
+      <p className="mb-3 flex items-center gap-2 text-sm font-medium text-primary">
         <BriefcaseBusiness size={18} aria-hidden="true" />{content.badge}
       </p>
-      <h3 className="mb-6 text-2xl font-bold text-white">{content.title}</h3>
+      <h3 className="mb-6 text-2xl font-bold text-foreground">{content.title}</h3>
       <dl className="grid gap-6 md:grid-cols-3">
         {[content.context, content.work, content.environment].map((text, index) => (
           <div key={content.labels[index]} className="min-w-0">
-            <dt className="mb-2 font-semibold text-fuchsia-100">{content.labels[index]}</dt>
-            <dd className="text-sm leading-relaxed text-cyan-50/80">{text}</dd>
+            <dt className="mb-2 font-semibold text-foreground">{content.labels[index]}</dt>
+            <dd className="text-sm leading-relaxed text-muted-foreground">{text}</dd>
           </div>
         ))}
       </dl>
-      <a href="/#contact" className="mt-6 inline-flex min-h-11 items-center text-sm font-semibold text-cyan-100 underline underline-offset-4">{content.contact}</a>
+      <a href="/#contact" className="mt-6 inline-flex min-h-11 items-center text-sm font-semibold text-primary underline underline-offset-4">{content.contact}</a>
     </article>
   );
 };

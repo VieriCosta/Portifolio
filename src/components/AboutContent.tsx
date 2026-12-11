@@ -8,7 +8,7 @@ const AboutContent = () => {
   const { t, language } = useLanguage();
 
   const Highlight = ({ children }: { children: React.ReactNode }) => (
-    <strong className="font-semibold text-cyan-100">{children}</strong>
+    <strong className="font-semibold text-foreground">{children}</strong>
   );
 
   const storyContent = {
@@ -99,21 +99,21 @@ const AboutContent = () => {
   return (
     <div className="container relative z-10 mx-auto px-6 py-24 pb-32 md:pb-24">
       <div data-reveal className="text-center mb-16">
-        <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-fuchsia-200/25 bg-fuchsia-300/10 px-4 py-2 text-sm font-medium text-fuchsia-100 backdrop-blur-xl">
-          <Orbit size={16} className="text-cyan-200" />
+        <div className="section-badge mb-5">
+          <Orbit size={16} className="text-primary" />
           {language === 'pt' ? 'Sobre meu trabalho' : 'About my work'}
         </div>
-        <h2 className="holo-text text-4xl md:text-6xl font-black mb-6 animate-fade-in">
+        <h2 className="section-title text-4xl md:text-6xl font-black mb-6 animate-fade-in">
           {t('aboutTitle')}
         </h2>
-        <p className="text-xl text-cyan-50/70 max-w-3xl mx-auto animate-fade-in leading-relaxed">
+        <p className="text-xl text-muted-foreground max-w-3xl mx-auto animate-fade-in leading-relaxed">
           {t('aboutDescription')}
         </p>
       </div>
 
       {/* Skills Section */}
       <div className="mb-16">
-        <h2 data-reveal className="text-3xl font-bold text-white text-center mb-12">
+        <h2 data-reveal className="text-3xl font-bold text-foreground text-center mb-12">
           {t('skillsTitle')}
         </h2>
         <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-8 max-w-7xl mx-auto">
@@ -121,19 +121,19 @@ const AboutContent = () => {
             <Card
             key={index}
             data-reveal
-            className="cyber-card rounded-3xl"
+            className="portfolio-card rounded-3xl"
             style={{ '--reveal-delay': `${(index % 4) * 90}ms` } as React.CSSProperties}
             >
               <CardHeader className="text-center">
-                <skill.icon size={48} className="mx-auto mb-4 text-fuchsia-100" />
-                <CardTitle className="text-white">{skill.name}</CardTitle>
+                <skill.icon size={48} className="mx-auto mb-4 text-foreground" />
+                <CardTitle className="text-foreground">{skill.name}</CardTitle>
               </CardHeader>
               <CardContent>
                 <div className="flex flex-wrap gap-2 justify-center">
                   {skill.items.map((item, itemIndex) => (
                     <span 
                       key={itemIndex}
-                      className="px-3 py-1 bg-cyan-200/10 border border-cyan-100/20 rounded-full text-sm text-cyan-50/80 hover:bg-amber-200/15 hover:border-amber-100/40 hover:text-white transition-colors duration-300"
+                      className="px-3 py-1 bg-secondary border border-border rounded-full text-sm text-muted-foreground hover:bg-secondary hover:border-primary/50 hover:text-foreground transition-colors duration-300"
                     >
                       {item}
                     </span>
@@ -147,14 +147,14 @@ const AboutContent = () => {
 
       <div className="space-y-8 max-w-4xl mx-auto">
         {/* Personal Story Section */}
-        <Card data-reveal className="cyber-card rounded-3xl">
+        <Card data-reveal className="portfolio-card rounded-3xl">
           <CardHeader>
-            <CardTitle className="text-2xl text-center text-white">
+            <CardTitle className="text-2xl text-center text-foreground">
               {t('myStoryTitle')}
             </CardTitle>
           </CardHeader>
           <CardContent className="p-8">
-            <div className="space-y-6 text-cyan-50/75 leading-relaxed">
+            <div className="space-y-6 text-muted-foreground leading-relaxed">
               {storyContent[language].map((paragraph, index) => (
                 <p key={index}>{paragraph}</p>
               ))}
